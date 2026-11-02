@@ -19,7 +19,7 @@ from .sources import Source
 from .store import insert_thread
 
 log = logging.getLogger(__name__)
-USER_AGENT = "KelepAI-bot/0.1 (+izinli erisim; iletisim: proje sahibi)"
+USER_AGENT = "KelepEye-bot/0.1 (+izinli erisim; iletisim: proje sahibi)"
 
 
 class Crawler:

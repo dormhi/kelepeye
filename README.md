@@ -1,6 +1,6 @@
-# KelepAI
+# KelepEye
 
-> **Kelepir mi, kazık mı? KelepAI'a sor.**
+> **Kelepir mi, kazık mı? KelepEye'a sor.**
 
 Sahibinden ve Letgo'daki ikinci el bilgisayar/elektronik ilanlarını (ekran kartı, işlemci, laptop, masaüstü, telefon) analiz eden,
 yapay zeka destekli Chrome eklentisi. İlanı, sıfır piyasa fiyatını, ikinci el emsalleri, forum bilgisini ve mağaza yorumlarını
