@@ -1,7 +1,7 @@
 # İkinci El Elektronik Analiz Asistanı — Proje Planı
 
 > Çalışma adı: **ikinciel-analiz** (ürün adı sonra belirlenecek)
-> Durum: Faz 0 — Planlama · Son güncelleme: 2026-11-02
+> Durum: Faz 1 MVP kodu tamam (yerel test edildi) · Son güncelleme: 2026-11-02
 
 ## 1. Hedef
 
@@ -60,34 +60,38 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 
 | Kaynak | Ne için | Erişim yolu | Durum |
 |---|---|---|---|
-| Donanım Arşivi forum | Kronik sorunlar, kullanıcı deneyimi, ikinci el tavsiyeleri | Site sahibinden izin (Yusuf İpek'e mail atıldı) → tercihen veri dump/API | ⏳ Yanıt bekleniyor |
+| Donanım Arşivi forum | Kronik sorunlar, kullanıcı deneyimi, ikinci el tavsiyeleri | Site sahibinden izin (Yusuf İpek'e mail atıldı) → tercihen veri dump/API | ⏳ Yanıt bekleniyor (XenForo adaptörü + döküm içe aktarıcı hazır) |
 | DonanımHaber forum | Aynı + ikinci el pazar başlıkları | İzin talebi gönderilecek | ⬜ |
-| Technopat / Techolay forum | Aynı | İzin talebi gönderilecek | ⬜ |
-| Google yorumları | Ürün/mağaza yorumları | Places API (yer başına en fazla 5 yorum döner) — bkz. Riskler | ⬜ Alternatif araştırılacak |
-| Sıfır piyasa fiyatı | Referans fiyat | Akakçe / Cimri / Epey vb. — ortaklık/API görüşmesi | ⬜ |
-| İkinci el emsaller | Emsal fiyat aralığı | Eklentinin kullanıcı tarafında gördüğü ilanlar (anonim, opt-in) + izinli kaynaklar | ⬜ |
-| Spec veritabanı | Darboğaz, nesil, güç tüketimi | Kendi derlediğimiz tablo (GPU/CPU tier, TDP, VRAM, çıkış yılı) | ⬜ |
+| Techolay forum | Aynı | İzin talebi gönderilecek | ⬜ (adaptör hazır, izin kapısı kapalı) |
+| Google yorumları | Mağaza satıcı puanı/yorumları | Places API (New), yer başına en fazla 5 yorum, 7 gün önbellek | ✅ Kod hazır — `GOOGLE_PLACES_API_KEY` gerekli |
+| Sıfır piyasa fiyatı | Referans fiyat | Admin API + CSV import hazır; Akakçe/Cimri/Epey ile ortaklık/API görüşmesi | 🟡 Veri girişi bekliyor |
+| İkinci el emsaller | Emsal fiyat aralığı | Eklentinin kullanıcı tarafında gördüğü ilanlar (anonim, opt-in) + izinli kaynaklar | ✅ Kod hazır (opt-in, IQR uç değer temizliği) |
+| Spec veritabanı | Darboğaz, nesil, güç tüketimi | `decision-engine/karar/data/hardware.json` (63 GPU, 44 CPU, 32 telefon; yaklaşık endeksler) | ✅ v1 — ekip gözden geçirmeli |
 
 ## 5. Yol haritası
 
-### Faz 0 — Temel (1 hafta)
+### Faz 0 — Temel ✅
 - [x] Repo iskeleti, plan, ajan rolleri
-- [ ] `listing.schema.json` + `analysis.schema.json` v0.1 kesinleşmesi
-- [ ] Teknoloji kararları kesinleşmesi (aşağıdaki açık sorular)
-- [ ] GitHub repo + CI (lint + test)
+- [x] `listing.schema.json` + `analysis.schema.json` (v0.2.0) ve backend'de şema sözleşme testi
+- [x] CI (GitHub Actions: pytest)
+- [ ] GitHub repo (bu oturumdan push için erişim bekleniyor)
 
-### Faz 1 — MVP: sadece ekran kartı, sadece sahibinden (3–4 hafta)
-- [ ] Eklenti: sahibinden ilan sayfası parser'ı (başlık, fiyat, açıklama, özellik tablosu, şehir, ilan tarihi, satıcı tipi)
-- [ ] Side panel UI: karar kartı + fiyat bandı + gerekçeler
-- [ ] Backend: `/analyze` uç noktası, ürün eşleştirme (ilan başlığı → kanonik GPU modeli)
-- [ ] Karar motoru v1: risk kuralları (mining, kutusuz/faturasız, garanti, "tamir görmedi", vs.), basit fiyat modeli, LLM özet
+### Faz 1 — MVP ✅ (kod) / 🟡 (gerçek veriyle doğrulama)
+- [x] Eklenti: sahibinden + letgo ayrıştırıcıları, KVKK temizliği (telefon/e-posta gizleme, satıcı adı okunmaz)
+- [x] Side panel: karar kartı, fiyat bandı, ana yorum, bulgular (alıntı + kanıt linki), satıcıya sorular, teslim kontrol listesi, ayarlar
+- [x] Backend: `/v1/analyze`, ürün eşleştirme, emsal/sıfır fiyat, forum RAG (FTS5/BM25), Google Places, önbellek, API anahtarı, hız limiti
+- [x] Karar motoru: 40+ risk kuralı (GPU/CPU/laptop/telefon/dolandırıcılık), fiyat modeli, darboğaz/VRAM/PSU analizi, Claude ile doğrulanmış anlatım
+- [x] Ingestion: izin kapılı XenForo tarayıcı (robots.txt, hız sınırı), JSONL döküm içe aktarma, CSV fiyat import, kaynak silme
+- [x] Uçtan uca test: Chromium'a yüklenen eklenti + çalışan backend ile fixture ilan
+- [ ] Ayrıştırıcıların gerçek sahibinden/letgo sayfalarında doğrulanması (seçiciler canlı sayfada test edilmedi)
+- [ ] Gerçek Claude API anahtarıyla anlatım katmanının denenmesi
 - [ ] 100 gerçek ilanlık değerlendirme seti (elle etiketlenmiş: makul fiyat + karar)
 
 ### Faz 2 — Forum bilgisi + işlemci/laptop (4 hafta)
-- [ ] İzni gelen forumlar için ingestion + chunk + embedding + RAG
+- [ ] İzni gelen forumların `start_urls` / döküm verisi ile doldurulması (altyapı hazır)
+- [ ] BM25'e ek olarak embedding tabanlı arama (pgvector) — Postgres geçişiyle
 - [ ] Forum kaynaklı "bilinen sorun" kartları (kaynak linkiyle)
 - [ ] CPU, laptop kategorileri; darboğaz motoru (CPU↔GPU, çözünürlük bazlı)
-- [ ] Letgo parser'ı
 
 ### Faz 3 — Telefon + emsal fiyat + ürünleşme (4+ hafta)
 - [ ] Telefon kategorisi (pil sağlığı, IMEI kayıt durumu uyarısı, yurt dışı cihaz, iCloud/FRP kilidi riskleri)
@@ -109,7 +113,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 6. **Sorumluluk:** Panelde "tavsiye niteliğindedir" notu; kesin yargı yerine gerekçeli öneri dili.
 
 ## 8. Açık sorular (birlikte karar vereceğiz)
-- [ ] Backend dili: **Python/FastAPI** (öneri — ML/RAG ekosistemi) mi, Node/TS mi?
+- [x] Backend dili: Python/FastAPI (uygulandı)
 - [ ] LLM sağlayıcısı ve kendi modellerinizin rolü (ör. çıkarım/NER için kendi model, özet için büyük model)?
 - [ ] Barındırma: kendi sunucu / bulut?
 - [ ] complaintr.com altyapısından (auth, DB, scraping altyapısı) yeniden kullanılacak parça var mı?

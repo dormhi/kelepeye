@@ -1,0 +1,19 @@
+[project]
+name = "karar"
+version = "0.1.0"
+description = "İkinci el elektronik ilan karar motoru"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6", "anthropic>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["karar*"]
+
+[tool.setuptools.package-data]
+karar = ["data/*.json"]

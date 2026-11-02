@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İkinci El Analiz</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>İkinci El Analiz</h1>
+    <button id="btn-settings" class="icon" title="Ayarlar" aria-label="Ayarlar">⚙</button>
+  </header>
+
+  <section id="view-empty" class="card muted">
+    <p>Sahibinden veya Letgo'da bir bilgisayar/elektronik ilanı aç. İlan algılanınca burada analiz görünecek.</p>
+  </section>
+
+  <section id="view-listing" class="card" hidden>
+    <div class="listing-head">
+      <div>
+        <div id="l-title" class="l-title"></div>
+        <div id="l-meta" class="muted small"></div>
+      </div>
+      <div id="l-price" class="l-price"></div>
+    </div>
+    <button id="btn-analyze" class="primary">Analiz et</button>
+  </section>
+
+  <section id="view-loading" class="card" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="muted">İlan, piyasa fiyatı, emsaller ve forum bilgisi değerlendiriliyor…</p>
+  </section>
+
+  <section id="view-error" class="card error" hidden></section>
+
+  <section id="view-result" hidden>
+    <div id="verdict" class="verdict card"></div>
+    <div class="card">
+      <h2>Fiyat</h2>
+      <div id="price-grid" class="price-grid"></div>
+      <div id="price-bar" class="price-bar"></div>
+      <p id="price-basis" class="muted small"></p>
+    </div>
+    <div class="card">
+      <h2>Ana yorum</h2>
+      <p id="summary" class="summary"></p>
+    </div>
+    <div class="card" id="bottleneck-card" hidden>
+      <h2>Darboğaz / uyum</h2>
+      <p id="bottleneck"></p>
+    </div>
+    <div class="card">
+      <h2>Bulgular</h2>
+      <ul id="findings" class="findings"></ul>
+    </div>
+    <div class="card">
+      <h2>Satıcıya sor</h2>
+      <ol id="questions"></ol>
+    </div>
+    <div class="card">
+      <h2>Teslimde kontrol et</h2>
+      <ul id="checklist" class="checklist"></ul>
+    </div>
+    <p id="result-meta" class="muted small center"></p>
+    <button id="btn-reanalyze" class="secondary">Yeniden analiz et</button>
+  </section>
+
+  <section id="view-settings" class="card" hidden>
+    <h2>Ayarlar</h2>
+    <label>Backend adresi <input id="s-backend" type="url" placeholder="http://localhost:8787" /></label>
+    <label>API anahtarı <input id="s-apikey" type="password" autocomplete="off" /></label>
+    <h3>Senin sistemin (darboğaz analizi için)</h3>
+    <label>Kullanım
+      <select id="s-usecase">
+        <option value="gaming">Oyun</option><option value="rendering">Render / video</option>
+        <option value="ml">Yapay zeka / ML</option><option value="office">Ofis</option><option value="unknown">Belirtme</option>
+      </select>
+    </label>
+    <label>Hedef çözünürlük
+      <select id="s-res"><option value="1080p">1080p</option><option value="1440p">1440p</option><option value="4k">4K</option><option value="unknown">Belirtme</option></select>
+    </label>
+    <label>Mevcut işlemcin <input id="s-cpu" placeholder="ör. Ryzen 5 5600" /></label>
+    <label>Mevcut ekran kartın <input id="s-gpu" placeholder="ör. RTX 3060" /></label>
+    <label class="check"><input id="s-auto" type="checkbox" /> İlan açılınca otomatik analiz et</label>
+    <label class="check"><input id="s-share" type="checkbox" /> İlan fiyatını anonim olarak emsal havuzuna ekle (kişisel veri gönderilmez)</label>
+    <div class="row">
+      <button id="btn-save" class="primary">Kaydet</button>
+      <button id="btn-close-settings" class="secondary">Kapat</button>
+    </div>
+    <p id="s-status" class="muted small"></p>
+  </section>
+
+  <footer class="muted small center">Öneriler tavsiye niteliğindedir; son karar ve kontrol sorumluluğu alıcıdadır.</footer>
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

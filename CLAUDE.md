@@ -17,5 +17,5 @@ Ayrıntılı plan: `docs/PLAN.md`.
 - LLM sayı üretmez; fiyat/risk/darboğaz deterministik katmandan gelir. LLM yalnızca anlatır.
 - İlandan yapılan alıntılar birebir olmalı; forum iddiaları kaynak URL olmadan gösterilmez.
 - Satıcının kişisel verisi (ad, telefon, profil) toplanmaz, gönderilmez, loglanmaz.
-- Veri yalnızca izinli kaynaklardan toplanır; her kaynak için `ingestion/sources/<kaynak>/PERMISSION.md`.
+- Veri yalnızca izinli kaynaklardan toplanır; her kaynak için `ingestion/permissions/<kaynak>.md` (izin yoksa ingestion çalışmaz).
 - Her yeni modül testle gelir. Commit mesajları Türkçe veya İngilizce, kısa ve açıklayıcı.

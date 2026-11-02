@@ -3,38 +3,105 @@
   "$id": "analysis.schema.json",
   "title": "Analysis",
   "description": "Karar motorunun çıktısı; eklenti side panel'inde gösterilir.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "object",
-  "required": ["verdict", "confidence", "pricing", "findings", "summary"],
+  "required": [
+    "verdict",
+    "confidence",
+    "pricing",
+    "findings",
+    "summary"
+  ],
   "properties": {
     "product": {
       "type": "object",
       "properties": {
-        "canonical_id": { "type": "string", "examples": ["gpu/nvidia/rtx-3060-12gb"] },
-        "display_name": { "type": "string" },
-        "match_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        "canonical_id": {
+          "type": "string",
+          "examples": [
+            "gpu/nvidia/rtx-3060-12gb"
+          ]
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "match_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
-    "verdict": { "enum": ["buy", "negotiate", "avoid", "insufficient_data"] },
-    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "verdict": {
+      "enum": [
+        "buy",
+        "negotiate",
+        "avoid",
+        "insufficient_data"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
     "pricing": {
       "type": "object",
-      "required": ["listed_price", "fair_price", "offer_price", "walk_away_price"],
+      "required": [
+        "listed_price"
+      ],
       "properties": {
-        "listed_price": { "type": "number" },
-        "new_market_price": { "type": ["number", "null"] },
+        "listed_price": {
+          "type": "number"
+        },
+        "new_market_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "used_comparables": {
           "type": "object",
           "properties": {
-            "count": { "type": "integer" },
-            "p25": { "type": "number" },
-            "median": { "type": "number" },
-            "p75": { "type": "number" }
+            "count": {
+              "type": "integer"
+            },
+            "p25": {
+              "type": "number"
+            },
+            "median": {
+              "type": "number"
+            },
+            "p75": {
+              "type": "number"
+            }
           }
         },
-        "fair_price": { "type": "number", "description": "Bence olması gereken fiyat." },
-        "offer_price": { "type": "number", "description": "Açılış teklifi." },
-        "walk_away_price": { "type": "number", "description": "Bunun üstünde alma." }
+        "fair_price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Bence olması gereken fiyat."
+        },
+        "offer_price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Açılış teklifi."
+        },
+        "walk_away_price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Bunun üstünde alma."
+        },
+        "basis": {
+          "type": "string",
+          "description": "Fiyatın dayanağı (emsal / amortisman / risk indirimi)."
+        }
       }
     },
     "findings": {
@@ -42,47 +109,148 @@
       "description": "Olumlu ve olumsuz bulgular.",
       "items": {
         "type": "object",
-        "required": ["kind", "severity", "title", "explanation"],
+        "required": [
+          "kind",
+          "severity",
+          "title",
+          "explanation"
+        ],
         "properties": {
-          "kind": { "enum": ["positive", "risk", "suspicious", "value_reducer", "technical"] },
-          "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
-          "title": { "type": "string" },
-          "quote": { "type": "string", "description": "İlan metninden BİREBİR alıntı (varsa)." },
-          "explanation": { "type": "string" },
-          "price_impact": { "type": "number", "description": "Fiyata etkisi (TRY, negatif = düşürür)." },
+          "kind": {
+            "enum": [
+              "positive",
+              "risk",
+              "suspicious",
+              "value_reducer",
+              "technical",
+              "negotiation"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "İlan metninden BİREBİR alıntı (varsa)."
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "price_impact": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Fiyata etkisi (TRY, negatif = düşürür)."
+          },
           "evidence": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["source", "url"],
+              "required": [
+                "source",
+                "url"
+              ],
               "properties": {
-                "source": { "type": "string", "examples": ["donanimarsivi", "donanimhaber", "technopat"] },
-                "url": { "type": "string", "format": "uri" },
-                "snippet": { "type": "string" }
+                "source": {
+                  "type": "string",
+                  "examples": [
+                    "donanimarsivi",
+                    "donanimhaber",
+                    "techolay"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "snippet": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
+          },
+          "rule_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Bulguyu üreten kural; LLM kaynaklı bulgularda 'llm'."
           }
         }
       }
     },
     "bottleneck": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
-        "paired_with": { "type": "string" },
-        "resolution": { "type": "string" },
-        "assessment": { "enum": ["none", "minor", "significant", "severe"] },
-        "explanation": { "type": "string" }
+        "paired_with": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "assessment": {
+          "enum": [
+            "none",
+            "minor",
+            "significant",
+            "severe"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        }
       }
     },
-    "questions_for_seller": { "type": "array", "items": { "type": "string" } },
-    "inspection_checklist": { "type": "array", "items": { "type": "string" } },
-    "summary": { "type": "string", "description": "LLM tarafından yazılan Türkçe özet; sayıları pricing'den alır, kendisi üretmez." },
+    "questions_for_seller": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inspection_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "LLM tarafından yazılan Türkçe özet; sayıları pricing'den alır, kendisi üretmez."
+    },
     "meta": {
       "type": "object",
-      "properties": {
-        "engine_version": { "type": "string" },
-        "generated_at": { "type": "string", "format": "date-time" }
-      }
+      "description": "engine_version, generated_at, narrator, cached, llm_error, validation, price_shared"
     }
   },
   "additionalProperties": false

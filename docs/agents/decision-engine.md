@@ -21,9 +21,12 @@ Sadece `decision-engine/` klasörü. `shared/schemas/` değişikliği önerebili
    kaynaksız forum iddiası yazmaz, alıntılar ilanda birebir geçmeli (post-validation ile kontrol edilir).
 5. **Eval:** `decision-engine/eval/` altında etiketli ilan seti ve metrikler (fiyat MAPE, karar doğruluğu, alıntı doğruluğu).
 
-## İlk görevler (Faz 1)
-- [ ] `analysis.schema.json` v0.1'i gözden geçir, gerekirse değişiklik öner
-- [ ] GPU risk kuralları v1 (en az 25 kural, testleriyle)
-- [ ] GPU fiyat modeli v1 (mock bağlamla çalışır)
-- [ ] LLM prompt + çıktı doğrulayıcı
-- [ ] 20 ilanlık ilk eval seti formatı
+## Mevcut durum
+Faz 1 kodu hazır: `karar/rules.py` (40+ kural), `pricing.py`, `bottleneck.py`, `narrative.py` (Claude + doğrulama + şablon), `catalog.py` + `data/hardware.json`.
+
+## Sıradaki görevler
+- [ ] `hardware.json` performans endekslerinin ekip tarafından doğrulanması; laptop GPU'ları (mobil varyantlar) eklenmesi
+- [ ] 100 gerçek ilanlık eval seti (`decision-engine/eval/`) ve metrikler (fiyat MAPE, karar doğruluğu, alıntı doğruluğu)
+- [ ] Amortisman katsayılarının gerçek emsal verisiyle kalibrasyonu
+- [ ] Kuralların gerçek ilan metinleriyle yanlış pozitif taraması (ör. olumsuzlama kalıpları)
+- [ ] Görsel analiz (ilan fotoğraflarından hasar/konnektör tespiti) — opsiyonel

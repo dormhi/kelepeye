@@ -1,0 +1,58 @@
+{
+  "_doc": "Kaynak listesi. permission.granted=true yapılmadan ve permissions/<name>.md eklenmeden hiçbir kaynak işlenmez. Tercih sırası: dump (forum sahibinin verdiği döküm) > api > crawl.",
+  "sources": [
+    {
+      "name": "donanimarsivi",
+      "display_name": "Donanım Arşivi Forum",
+      "base_url": "https://forum.donanimarsivi.com",
+      "software": "xenforo",
+      "mode": "crawl",
+      "permission": {"granted": false, "granted_by": null, "granted_at": null, "scope": null,
+                     "_note": "Yusuf İpek'e erişim talebi gönderildi (2026-11). Yanıt bekleniyor."},
+      "crawl": {
+        "start_urls": [],
+        "_start_urls_note": "İzin gelince ekran kartı / işlemci / laptop / telefon alt forumlarının URL'leri eklenecek.",
+        "selectors": {
+          "thread_link": ".structItem-title a[href*='/threads/']",
+          "next_page": "a.pageNav-jump--next",
+          "thread_title": "h1.p-title-value",
+          "post_body": "article.message .bbWrapper",
+          "post_date": "article.message time.u-dt",
+          "thread_next_page": "a.pageNav-jump--next"
+        },
+        "delay_seconds": 3.0, "max_threads_per_run": 200, "max_pages_per_thread": 20, "respect_robots": true
+      }
+    },
+    {
+      "name": "donanimhaber",
+      "display_name": "DonanımHaber Forum",
+      "base_url": "https://forum.donanimhaber.com",
+      "software": "custom",
+      "mode": "dump",
+      "permission": {"granted": false, "granted_by": null, "granted_at": null, "scope": null,
+                     "_note": "İzin talebi gönderilecek. Özel forum yazılımı: döküm/API talep edilmesi önerilir; crawl seçicileri izin sonrası sayfa yapısına göre yazılacak."},
+      "crawl": {"start_urls": [], "selectors": {}}
+    },
+    {
+      "name": "techolay",
+      "display_name": "Techolay Forum",
+      "base_url": "https://techolay.net",
+      "software": "xenforo",
+      "mode": "crawl",
+      "permission": {"granted": false, "granted_by": null, "granted_at": null, "scope": null,
+                     "_note": "İzin talebi gönderilecek."},
+      "crawl": {
+        "start_urls": [],
+        "selectors": {
+          "thread_link": ".structItem-title a[href*='/threads/']",
+          "next_page": "a.pageNav-jump--next",
+          "thread_title": "h1.p-title-value",
+          "post_body": "article.message .bbWrapper",
+          "post_date": "article.message time.u-dt",
+          "thread_next_page": "a.pageNav-jump--next"
+        },
+        "delay_seconds": 3.0
+      }
+    }
+  ]
+}
