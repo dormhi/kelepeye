@@ -13,6 +13,6 @@ build/
 .mypy_cache/
 .ruff_cache/
 data/raw/
-data/
+/data/
 *.db
 *.egg-info/

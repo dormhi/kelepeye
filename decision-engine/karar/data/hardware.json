@@ -1,0 +1,1655 @@
+{
+ "_note": "Performans endeksleri yaklaşık değerlerdir (GPU: RTX 3060 12GB=100, 1080p raster; CPU: i5-12400F=100, oyun). Kaynak: kamuya açık benchmark ortalamaları; ekip tarafından gözden geçirilmeli.",
+ "gpu": [
+  {
+   "id": "gpu/nvidia/gtx-1050-ti",
+   "name": "GeForce GTX 1050 Ti",
+   "perf_index": 33,
+   "release_year": 2016,
+   "vram_gb": 4,
+   "tdp_w": 75,
+   "aliases": [
+    "1050 ti",
+    "1050ti"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1060-6gb",
+   "name": "GeForce GTX 1060 6GB",
+   "perf_index": 55,
+   "release_year": 2016,
+   "vram_gb": 6,
+   "tdp_w": 120,
+   "aliases": [
+    "1060 6gb",
+    "1060"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1070",
+   "name": "GeForce GTX 1070",
+   "perf_index": 70,
+   "release_year": 2016,
+   "vram_gb": 8,
+   "tdp_w": 150,
+   "aliases": [
+    "1070"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1080",
+   "name": "GeForce GTX 1080",
+   "perf_index": 85,
+   "release_year": 2016,
+   "vram_gb": 8,
+   "tdp_w": 180,
+   "aliases": [
+    "1080"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1080-ti",
+   "name": "GeForce GTX 1080 Ti",
+   "perf_index": 110,
+   "release_year": 2017,
+   "vram_gb": 11,
+   "tdp_w": 250,
+   "aliases": [
+    "1080 ti",
+    "1080ti"
+   ],
+   "notes": [
+    "Mining döneminde yoğun kullanılan bir kart; fan ve termal pad durumu kontrol edilmeli."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/gtx-1650",
+   "name": "GeForce GTX 1650",
+   "perf_index": 45,
+   "release_year": 2019,
+   "vram_gb": 4,
+   "tdp_w": 75,
+   "aliases": [
+    "1650"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1660-super",
+   "name": "GeForce GTX 1660 Super",
+   "perf_index": 72,
+   "release_year": 2019,
+   "vram_gb": 6,
+   "tdp_w": 125,
+   "aliases": [
+    "1660 super",
+    "1660s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/gtx-1660-ti",
+   "name": "GeForce GTX 1660 Ti",
+   "perf_index": 70,
+   "release_year": 2019,
+   "vram_gb": 6,
+   "tdp_w": 120,
+   "aliases": [
+    "1660 ti",
+    "1660ti"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2060",
+   "name": "GeForce RTX 2060",
+   "perf_index": 88,
+   "release_year": 2019,
+   "vram_gb": 6,
+   "tdp_w": 160,
+   "aliases": [
+    "2060"
+   ],
+   "notes": [
+    "6GB VRAM 2026 oyunlarında 1080p yüksek ayarlarda yetersiz kalabiliyor."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-2060-super",
+   "name": "GeForce RTX 2060 Super",
+   "perf_index": 102,
+   "release_year": 2019,
+   "vram_gb": 8,
+   "tdp_w": 175,
+   "aliases": [
+    "2060 super",
+    "2060s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2070",
+   "name": "GeForce RTX 2070",
+   "perf_index": 106,
+   "release_year": 2018,
+   "vram_gb": 8,
+   "tdp_w": 175,
+   "aliases": [
+    "2070"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2070-super",
+   "name": "GeForce RTX 2070 Super",
+   "perf_index": 118,
+   "release_year": 2019,
+   "vram_gb": 8,
+   "tdp_w": 215,
+   "aliases": [
+    "2070 super",
+    "2070s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2080",
+   "name": "GeForce RTX 2080",
+   "perf_index": 125,
+   "release_year": 2018,
+   "vram_gb": 8,
+   "tdp_w": 215,
+   "aliases": [
+    "2080"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2080-super",
+   "name": "GeForce RTX 2080 Super",
+   "perf_index": 130,
+   "release_year": 2019,
+   "vram_gb": 8,
+   "tdp_w": 250,
+   "aliases": [
+    "2080 super",
+    "2080s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-2080-ti",
+   "name": "GeForce RTX 2080 Ti",
+   "perf_index": 150,
+   "release_year": 2018,
+   "vram_gb": 11,
+   "tdp_w": 250,
+   "aliases": [
+    "2080 ti",
+    "2080ti"
+   ],
+   "notes": [
+    "İlk üretim serilerinde bellek kaynaklı artifact sorunları raporlanmıştı; stres testi şart."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3050",
+   "name": "GeForce RTX 3050",
+   "perf_index": 75,
+   "release_year": 2022,
+   "vram_gb": 8,
+   "tdp_w": 130,
+   "aliases": [
+    "3050"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-3060-12gb",
+   "name": "GeForce RTX 3060 12GB",
+   "perf_index": 100,
+   "release_year": 2021,
+   "vram_gb": 12,
+   "tdp_w": 170,
+   "aliases": [
+    "3060 12gb",
+    "3060"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-3060-ti",
+   "name": "GeForce RTX 3060 Ti",
+   "perf_index": 128,
+   "release_year": 2020,
+   "vram_gb": 8,
+   "tdp_w": 200,
+   "aliases": [
+    "3060 ti",
+    "3060ti"
+   ],
+   "notes": [
+    "Mining döneminde çok tercih edildi; LHR olmayan sürümler mining riski taşır."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3070",
+   "name": "GeForce RTX 3070",
+   "perf_index": 145,
+   "release_year": 2020,
+   "vram_gb": 8,
+   "tdp_w": 220,
+   "aliases": [
+    "3070"
+   ],
+   "notes": [
+    "8GB VRAM 1440p'de yeni oyunlarda sınırda."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3070-ti",
+   "name": "GeForce RTX 3070 Ti",
+   "perf_index": 152,
+   "release_year": 2021,
+   "vram_gb": 8,
+   "tdp_w": 290,
+   "aliases": [
+    "3070 ti",
+    "3070ti"
+   ],
+   "notes": [
+    "GDDR6X bellek sıcaklıkları yüksek; termal pad durumu sorulmalı."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3080-10gb",
+   "name": "GeForce RTX 3080 10GB",
+   "perf_index": 180,
+   "release_year": 2020,
+   "vram_gb": 10,
+   "tdp_w": 320,
+   "aliases": [
+    "3080 10gb",
+    "3080"
+   ],
+   "notes": [
+    "Mining'de en çok kullanılan kartlardan; GDDR6X bellek sıcaklığı ve fan durumu kontrol edilmeli."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3080-ti",
+   "name": "GeForce RTX 3080 Ti",
+   "perf_index": 195,
+   "release_year": 2021,
+   "vram_gb": 12,
+   "tdp_w": 350,
+   "aliases": [
+    "3080 ti",
+    "3080ti"
+   ],
+   "notes": [
+    "GDDR6X bellek sıcaklıkları yüksek."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3090",
+   "name": "GeForce RTX 3090",
+   "perf_index": 200,
+   "release_year": 2020,
+   "vram_gb": 24,
+   "tdp_w": 350,
+   "aliases": [
+    "3090"
+   ],
+   "notes": [
+    "Arka yüzde de bellek çipleri var; bellek sıcaklığı kritik. Mining geçmişi sık."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-3090-ti",
+   "name": "GeForce RTX 3090 Ti",
+   "perf_index": 215,
+   "release_year": 2022,
+   "vram_gb": 24,
+   "tdp_w": 450,
+   "aliases": [
+    "3090 ti",
+    "3090ti"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4060",
+   "name": "GeForce RTX 4060",
+   "perf_index": 115,
+   "release_year": 2023,
+   "vram_gb": 8,
+   "tdp_w": 115,
+   "aliases": [
+    "4060"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4060-ti",
+   "name": "GeForce RTX 4060 Ti",
+   "perf_index": 138,
+   "release_year": 2023,
+   "vram_gb": 8,
+   "tdp_w": 160,
+   "aliases": [
+    "4060 ti",
+    "4060ti"
+   ],
+   "notes": [
+    "PCIe x8 arayüz: PCIe 3.0 anakartlarda performans kaybı olabilir."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-4070",
+   "name": "GeForce RTX 4070",
+   "perf_index": 175,
+   "release_year": 2023,
+   "vram_gb": 12,
+   "tdp_w": 200,
+   "aliases": [
+    "4070"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4070-super",
+   "name": "GeForce RTX 4070 Super",
+   "perf_index": 200,
+   "release_year": 2024,
+   "vram_gb": 12,
+   "tdp_w": 220,
+   "aliases": [
+    "4070 super",
+    "4070s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4070-ti",
+   "name": "GeForce RTX 4070 Ti",
+   "perf_index": 210,
+   "release_year": 2023,
+   "vram_gb": 12,
+   "tdp_w": 285,
+   "aliases": [
+    "4070 ti",
+    "4070ti"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4070-ti-super",
+   "name": "GeForce RTX 4070 Ti Super",
+   "perf_index": 225,
+   "release_year": 2024,
+   "vram_gb": 16,
+   "tdp_w": 285,
+   "aliases": [
+    "4070 ti super",
+    "4070 tis"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4080",
+   "name": "GeForce RTX 4080",
+   "perf_index": 260,
+   "release_year": 2022,
+   "vram_gb": 16,
+   "tdp_w": 320,
+   "aliases": [
+    "4080"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4080-super",
+   "name": "GeForce RTX 4080 Super",
+   "perf_index": 265,
+   "release_year": 2024,
+   "vram_gb": 16,
+   "tdp_w": 320,
+   "aliases": [
+    "4080 super",
+    "4080s"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-4090",
+   "name": "GeForce RTX 4090",
+   "perf_index": 330,
+   "release_year": 2022,
+   "vram_gb": 24,
+   "tdp_w": 450,
+   "aliases": [
+    "4090"
+   ],
+   "notes": [
+    "12VHPWR güç konnektöründe erime vakaları raporlandı; konnektör fotoğrafı istenmeli."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-5060",
+   "name": "GeForce RTX 5060",
+   "perf_index": 140,
+   "release_year": 2025,
+   "vram_gb": 8,
+   "tdp_w": 145,
+   "aliases": [
+    "5060"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-5060-ti",
+   "name": "GeForce RTX 5060 Ti",
+   "perf_index": 165,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 180,
+   "aliases": [
+    "5060 ti",
+    "5060ti"
+   ],
+   "notes": [
+    "8GB ve 16GB sürümleri var; ilanın hangisi olduğu doğrulanmalı."
+   ]
+  },
+  {
+   "id": "gpu/nvidia/rtx-5070",
+   "name": "GeForce RTX 5070",
+   "perf_index": 215,
+   "release_year": 2025,
+   "vram_gb": 12,
+   "tdp_w": 250,
+   "aliases": [
+    "5070"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-5070-ti",
+   "name": "GeForce RTX 5070 Ti",
+   "perf_index": 255,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 300,
+   "aliases": [
+    "5070 ti",
+    "5070ti"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-5080",
+   "name": "GeForce RTX 5080",
+   "perf_index": 290,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 360,
+   "aliases": [
+    "5080"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/nvidia/rtx-5090",
+   "name": "GeForce RTX 5090",
+   "perf_index": 420,
+   "release_year": 2025,
+   "vram_gb": 32,
+   "tdp_w": 575,
+   "aliases": [
+    "5090"
+   ],
+   "notes": [
+    "12V-2x6 güç konnektörü yükü yüksek; konnektör fotoğrafı istenmeli."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-570",
+   "name": "Radeon RX 570",
+   "perf_index": 52,
+   "release_year": 2017,
+   "vram_gb": 8,
+   "tdp_w": 150,
+   "aliases": [
+    "rx 570",
+    "rx570"
+   ],
+   "notes": [
+    "Mining'de çok kullanıldı; BIOS modlu olma ihtimali yüksek."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-580",
+   "name": "Radeon RX 580",
+   "perf_index": 57,
+   "release_year": 2017,
+   "vram_gb": 8,
+   "tdp_w": 185,
+   "aliases": [
+    "rx 580",
+    "rx580"
+   ],
+   "notes": [
+    "Mining'de çok kullanıldı; BIOS modlu olma ihtimali yüksek. 2048SP sürümleri daha yavaş."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-5600-xt",
+   "name": "Radeon RX 5600 XT",
+   "perf_index": 85,
+   "release_year": 2020,
+   "vram_gb": 6,
+   "tdp_w": 150,
+   "aliases": [
+    "5600 xt",
+    "5600xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-5700-xt",
+   "name": "Radeon RX 5700 XT",
+   "perf_index": 110,
+   "release_year": 2019,
+   "vram_gb": 8,
+   "tdp_w": 225,
+   "aliases": [
+    "5700 xt",
+    "5700xt"
+   ],
+   "notes": [
+    "Referans soğutuculu modeller sıcak ve gürültülü çalışır."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-6600",
+   "name": "Radeon RX 6600",
+   "perf_index": 105,
+   "release_year": 2021,
+   "vram_gb": 8,
+   "tdp_w": 132,
+   "aliases": [
+    "rx 6600",
+    "rx6600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6600-xt",
+   "name": "Radeon RX 6600 XT",
+   "perf_index": 120,
+   "release_year": 2021,
+   "vram_gb": 8,
+   "tdp_w": 160,
+   "aliases": [
+    "6600 xt",
+    "6600xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6650-xt",
+   "name": "Radeon RX 6650 XT",
+   "perf_index": 125,
+   "release_year": 2022,
+   "vram_gb": 8,
+   "tdp_w": 176,
+   "aliases": [
+    "6650 xt",
+    "6650xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6700-xt",
+   "name": "Radeon RX 6700 XT",
+   "perf_index": 145,
+   "release_year": 2021,
+   "vram_gb": 12,
+   "tdp_w": 230,
+   "aliases": [
+    "6700 xt",
+    "6700xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6750-xt",
+   "name": "Radeon RX 6750 XT",
+   "perf_index": 152,
+   "release_year": 2022,
+   "vram_gb": 12,
+   "tdp_w": 250,
+   "aliases": [
+    "6750 xt",
+    "6750xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6800",
+   "name": "Radeon RX 6800",
+   "perf_index": 175,
+   "release_year": 2020,
+   "vram_gb": 16,
+   "tdp_w": 250,
+   "aliases": [
+    "rx 6800",
+    "rx6800"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6800-xt",
+   "name": "Radeon RX 6800 XT",
+   "perf_index": 200,
+   "release_year": 2020,
+   "vram_gb": 16,
+   "tdp_w": 300,
+   "aliases": [
+    "6800 xt",
+    "6800xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-6900-xt",
+   "name": "Radeon RX 6900 XT",
+   "perf_index": 215,
+   "release_year": 2020,
+   "vram_gb": 16,
+   "tdp_w": 300,
+   "aliases": [
+    "6900 xt",
+    "6900xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7600",
+   "name": "Radeon RX 7600",
+   "perf_index": 120,
+   "release_year": 2023,
+   "vram_gb": 8,
+   "tdp_w": 165,
+   "aliases": [
+    "rx 7600",
+    "rx7600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7700-xt",
+   "name": "Radeon RX 7700 XT",
+   "perf_index": 170,
+   "release_year": 2023,
+   "vram_gb": 12,
+   "tdp_w": 245,
+   "aliases": [
+    "7700 xt",
+    "7700xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7800-xt",
+   "name": "Radeon RX 7800 XT",
+   "perf_index": 200,
+   "release_year": 2023,
+   "vram_gb": 16,
+   "tdp_w": 263,
+   "aliases": [
+    "7800 xt",
+    "7800xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7900-gre",
+   "name": "Radeon RX 7900 GRE",
+   "perf_index": 215,
+   "release_year": 2024,
+   "vram_gb": 16,
+   "tdp_w": 260,
+   "aliases": [
+    "7900 gre"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7900-xt",
+   "name": "Radeon RX 7900 XT",
+   "perf_index": 250,
+   "release_year": 2022,
+   "vram_gb": 20,
+   "tdp_w": 315,
+   "aliases": [
+    "7900 xt",
+    "7900xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-7900-xtx",
+   "name": "Radeon RX 7900 XTX",
+   "perf_index": 285,
+   "release_year": 2022,
+   "vram_gb": 24,
+   "tdp_w": 355,
+   "aliases": [
+    "7900 xtx",
+    "7900xtx"
+   ],
+   "notes": [
+    "Referans modellerin bir kısmında buhar odası kaynaklı yüksek hotspot sıcaklığı raporlandı."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-9060-xt",
+   "name": "Radeon RX 9060 XT",
+   "perf_index": 160,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 160,
+   "aliases": [
+    "9060 xt",
+    "9060xt"
+   ],
+   "notes": [
+    "8GB ve 16GB sürümleri var; doğrulanmalı."
+   ]
+  },
+  {
+   "id": "gpu/amd/rx-9070",
+   "name": "Radeon RX 9070",
+   "perf_index": 230,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 220,
+   "aliases": [
+    "rx 9070",
+    "rx9070"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/amd/rx-9070-xt",
+   "name": "Radeon RX 9070 XT",
+   "perf_index": 255,
+   "release_year": 2025,
+   "vram_gb": 16,
+   "tdp_w": 304,
+   "aliases": [
+    "9070 xt",
+    "9070xt"
+   ],
+   "notes": []
+  },
+  {
+   "id": "gpu/intel/arc-a750",
+   "name": "Arc A750",
+   "perf_index": 100,
+   "release_year": 2022,
+   "vram_gb": 8,
+   "tdp_w": 225,
+   "aliases": [
+    "a750"
+   ],
+   "notes": [
+    "Resizable BAR olmadan performans ciddi düşer; eski platformlarda dikkat."
+   ]
+  },
+  {
+   "id": "gpu/intel/arc-a770",
+   "name": "Arc A770",
+   "perf_index": 110,
+   "release_year": 2022,
+   "vram_gb": 16,
+   "tdp_w": 225,
+   "aliases": [
+    "a770"
+   ],
+   "notes": [
+    "Resizable BAR olmadan performans ciddi düşer."
+   ]
+  },
+  {
+   "id": "gpu/intel/arc-b580",
+   "name": "Arc B580",
+   "perf_index": 125,
+   "release_year": 2024,
+   "vram_gb": 12,
+   "tdp_w": 190,
+   "aliases": [
+    "b580"
+   ],
+   "notes": [
+    "Resizable BAR gerekli; eski işlemcilerle CPU yükü yüksek (sürücü overhead)."
+   ]
+  }
+ ],
+ "cpu": [
+  {
+   "id": "cpu/intel/i3-10100f",
+   "name": "Core i3-10100F",
+   "perf_index": 65,
+   "release_year": 2020,
+   "cores": 4,
+   "aliases": [
+    "10100f",
+    "10100"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-9400f",
+   "name": "Core i5-9400F",
+   "perf_index": 68,
+   "release_year": 2019,
+   "cores": 6,
+   "aliases": [
+    "9400f",
+    "9400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-10400f",
+   "name": "Core i5-10400F",
+   "perf_index": 75,
+   "release_year": 2020,
+   "cores": 6,
+   "aliases": [
+    "10400f",
+    "10400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-11400f",
+   "name": "Core i5-11400F",
+   "perf_index": 85,
+   "release_year": 2021,
+   "cores": 6,
+   "aliases": [
+    "11400f",
+    "11400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-12400f",
+   "name": "Core i5-12400F",
+   "perf_index": 100,
+   "release_year": 2022,
+   "cores": 6,
+   "aliases": [
+    "12400f",
+    "12400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-13400f",
+   "name": "Core i5-13400F",
+   "perf_index": 108,
+   "release_year": 2023,
+   "cores": 10,
+   "aliases": [
+    "13400f",
+    "13400"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-12600k",
+   "name": "Core i5-12600K",
+   "perf_index": 112,
+   "release_year": 2021,
+   "cores": 10,
+   "aliases": [
+    "12600k",
+    "12600kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-13600k",
+   "name": "Core i5-13600K",
+   "perf_index": 128,
+   "release_year": 2022,
+   "cores": 14,
+   "aliases": [
+    "13600k",
+    "13600kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i5-14600k",
+   "name": "Core i5-14600K",
+   "perf_index": 132,
+   "release_year": 2023,
+   "cores": 14,
+   "aliases": [
+    "14600k",
+    "14600kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-8700k",
+   "name": "Core i7-8700K",
+   "perf_index": 78,
+   "release_year": 2017,
+   "cores": 6,
+   "aliases": [
+    "8700k",
+    "8700"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-9700k",
+   "name": "Core i7-9700K",
+   "perf_index": 85,
+   "release_year": 2018,
+   "cores": 8,
+   "aliases": [
+    "9700k",
+    "9700"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-10700k",
+   "name": "Core i7-10700K",
+   "perf_index": 92,
+   "release_year": 2020,
+   "cores": 8,
+   "aliases": [
+    "10700k",
+    "10700",
+    "10700f"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-12700k",
+   "name": "Core i7-12700K",
+   "perf_index": 122,
+   "release_year": 2021,
+   "cores": 12,
+   "aliases": [
+    "12700k",
+    "12700kf",
+    "12700f"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-13700k",
+   "name": "Core i7-13700K",
+   "perf_index": 138,
+   "release_year": 2022,
+   "cores": 16,
+   "aliases": [
+    "13700k",
+    "13700kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i7-14700k",
+   "name": "Core i7-14700K",
+   "perf_index": 142,
+   "release_year": 2023,
+   "cores": 20,
+   "aliases": [
+    "14700k",
+    "14700kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i9-9900k",
+   "name": "Core i9-9900K",
+   "perf_index": 90,
+   "release_year": 2018,
+   "cores": 8,
+   "aliases": [
+    "9900k",
+    "9900kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i9-12900k",
+   "name": "Core i9-12900K",
+   "perf_index": 128,
+   "release_year": 2021,
+   "cores": 16,
+   "aliases": [
+    "12900k",
+    "12900kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i9-13900k",
+   "name": "Core i9-13900K",
+   "perf_index": 145,
+   "release_year": 2022,
+   "cores": 24,
+   "aliases": [
+    "13900k",
+    "13900kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/i9-14900k",
+   "name": "Core i9-14900K",
+   "perf_index": 148,
+   "release_year": 2023,
+   "cores": 24,
+   "aliases": [
+    "14900k",
+    "14900kf"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/ultra-5-245k",
+   "name": "Core Ultra 5 245K",
+   "perf_index": 125,
+   "release_year": 2024,
+   "cores": 14,
+   "aliases": [
+    "245k",
+    "ultra 5 245"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/intel/ultra-7-265k",
+   "name": "Core Ultra 7 265K",
+   "perf_index": 135,
+   "release_year": 2024,
+   "cores": 20,
+   "aliases": [
+    "265k",
+    "ultra 7 265"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-1600",
+   "name": "Ryzen 5 1600",
+   "perf_index": 50,
+   "release_year": 2017,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 1600",
+    "r5 1600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-2600",
+   "name": "Ryzen 5 2600",
+   "perf_index": 58,
+   "release_year": 2018,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 2600",
+    "r5 2600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-3600",
+   "name": "Ryzen 5 3600",
+   "perf_index": 75,
+   "release_year": 2019,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 3600",
+    "r5 3600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-5500",
+   "name": "Ryzen 5 5500",
+   "perf_index": 85,
+   "release_year": 2022,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 5500",
+    "r5 5500"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-5600",
+   "name": "Ryzen 5 5600",
+   "perf_index": 95,
+   "release_year": 2022,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 5600",
+    "r5 5600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-5600x",
+   "name": "Ryzen 5 5600X",
+   "perf_index": 98,
+   "release_year": 2020,
+   "cores": 6,
+   "aliases": [
+    "5600x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-7500f",
+   "name": "Ryzen 5 7500F",
+   "perf_index": 120,
+   "release_year": 2023,
+   "cores": 6,
+   "aliases": [
+    "7500f"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-7600",
+   "name": "Ryzen 5 7600",
+   "perf_index": 122,
+   "release_year": 2023,
+   "cores": 6,
+   "aliases": [
+    "ryzen 5 7600",
+    "r5 7600"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-7600x",
+   "name": "Ryzen 5 7600X",
+   "perf_index": 125,
+   "release_year": 2022,
+   "cores": 6,
+   "aliases": [
+    "7600x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-5-9600x",
+   "name": "Ryzen 5 9600X",
+   "perf_index": 135,
+   "release_year": 2024,
+   "cores": 6,
+   "aliases": [
+    "9600x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-2700x",
+   "name": "Ryzen 7 2700X",
+   "perf_index": 63,
+   "release_year": 2018,
+   "cores": 8,
+   "aliases": [
+    "2700x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-3700x",
+   "name": "Ryzen 7 3700X",
+   "perf_index": 80,
+   "release_year": 2019,
+   "cores": 8,
+   "aliases": [
+    "3700x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-5700x",
+   "name": "Ryzen 7 5700X",
+   "perf_index": 100,
+   "release_year": 2022,
+   "cores": 8,
+   "aliases": [
+    "5700x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-5700x3d",
+   "name": "Ryzen 7 5700X3D",
+   "perf_index": 125,
+   "release_year": 2024,
+   "cores": 8,
+   "aliases": [
+    "5700x3d"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-5800x",
+   "name": "Ryzen 7 5800X",
+   "perf_index": 103,
+   "release_year": 2020,
+   "cores": 8,
+   "aliases": [
+    "5800x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-5800x3d",
+   "name": "Ryzen 7 5800X3D",
+   "perf_index": 130,
+   "release_year": 2022,
+   "cores": 8,
+   "aliases": [
+    "5800x3d"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-7700x",
+   "name": "Ryzen 7 7700X",
+   "perf_index": 128,
+   "release_year": 2022,
+   "cores": 8,
+   "aliases": [
+    "7700x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-7800x3d",
+   "name": "Ryzen 7 7800X3D",
+   "perf_index": 160,
+   "release_year": 2023,
+   "cores": 8,
+   "aliases": [
+    "7800x3d"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-9700x",
+   "name": "Ryzen 7 9700X",
+   "perf_index": 138,
+   "release_year": 2024,
+   "cores": 8,
+   "aliases": [
+    "9700x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-7-9800x3d",
+   "name": "Ryzen 7 9800X3D",
+   "perf_index": 180,
+   "release_year": 2024,
+   "cores": 8,
+   "aliases": [
+    "9800x3d"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-9-5900x",
+   "name": "Ryzen 9 5900X",
+   "perf_index": 105,
+   "release_year": 2020,
+   "cores": 12,
+   "aliases": [
+    "5900x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-9-5950x",
+   "name": "Ryzen 9 5950X",
+   "perf_index": 106,
+   "release_year": 2020,
+   "cores": 16,
+   "aliases": [
+    "5950x"
+   ],
+   "notes": []
+  },
+  {
+   "id": "cpu/amd/ryzen-9-7950x",
+   "name": "Ryzen 9 7950X",
+   "perf_index": 138,
+   "release_year": 2022,
+   "cores": 16,
+   "aliases": [
+    "7950x"
+   ],
+   "notes": []
+  }
+ ],
+ "phone": [
+  {
+   "id": "phone/apple/iphone-11",
+   "name": "iPhone 11",
+   "release_year": 2019,
+   "aliases": [
+    "iphone 11"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-11-pro",
+   "name": "iPhone 11 Pro",
+   "release_year": 2019,
+   "aliases": [
+    "iphone 11 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-12",
+   "name": "iPhone 12",
+   "release_year": 2020,
+   "aliases": [
+    "iphone 12"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-12-pro",
+   "name": "iPhone 12 Pro",
+   "release_year": 2020,
+   "aliases": [
+    "iphone 12 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-13",
+   "name": "iPhone 13",
+   "release_year": 2021,
+   "aliases": [
+    "iphone 13"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-13-pro",
+   "name": "iPhone 13 Pro",
+   "release_year": 2021,
+   "aliases": [
+    "iphone 13 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-13-pro-max",
+   "name": "iPhone 13 Pro Max",
+   "release_year": 2021,
+   "aliases": [
+    "iphone 13 pro max"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-14",
+   "name": "iPhone 14",
+   "release_year": 2022,
+   "aliases": [
+    "iphone 14"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-14-pro",
+   "name": "iPhone 14 Pro",
+   "release_year": 2022,
+   "aliases": [
+    "iphone 14 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-14-pro-max",
+   "name": "iPhone 14 Pro Max",
+   "release_year": 2022,
+   "aliases": [
+    "iphone 14 pro max"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-15",
+   "name": "iPhone 15",
+   "release_year": 2023,
+   "aliases": [
+    "iphone 15"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-15-pro",
+   "name": "iPhone 15 Pro",
+   "release_year": 2023,
+   "aliases": [
+    "iphone 15 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-15-pro-max",
+   "name": "iPhone 15 Pro Max",
+   "release_year": 2023,
+   "aliases": [
+    "iphone 15 pro max"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-16",
+   "name": "iPhone 16",
+   "release_year": 2024,
+   "aliases": [
+    "iphone 16"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-16-pro",
+   "name": "iPhone 16 Pro",
+   "release_year": 2024,
+   "aliases": [
+    "iphone 16 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-16-pro-max",
+   "name": "iPhone 16 Pro Max",
+   "release_year": 2024,
+   "aliases": [
+    "iphone 16 pro max"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-17",
+   "name": "iPhone 17",
+   "release_year": 2025,
+   "aliases": [
+    "iphone 17"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-17-pro",
+   "name": "iPhone 17 Pro",
+   "release_year": 2025,
+   "aliases": [
+    "iphone 17 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/apple/iphone-17-pro-max",
+   "name": "iPhone 17 Pro Max",
+   "release_year": 2025,
+   "aliases": [
+    "iphone 17 pro max"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s21",
+   "name": "Galaxy S21",
+   "release_year": 2021,
+   "aliases": [
+    "galaxy s21",
+    "s21"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s22",
+   "name": "Galaxy S22",
+   "release_year": 2022,
+   "aliases": [
+    "galaxy s22",
+    "s22"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s22-ultra",
+   "name": "Galaxy S22 Ultra",
+   "release_year": 2022,
+   "aliases": [
+    "s22 ultra"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s23",
+   "name": "Galaxy S23",
+   "release_year": 2023,
+   "aliases": [
+    "galaxy s23",
+    "s23"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s23-ultra",
+   "name": "Galaxy S23 Ultra",
+   "release_year": 2023,
+   "aliases": [
+    "s23 ultra"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s24",
+   "name": "Galaxy S24",
+   "release_year": 2024,
+   "aliases": [
+    "galaxy s24",
+    "s24"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s24-ultra",
+   "name": "Galaxy S24 Ultra",
+   "release_year": 2024,
+   "aliases": [
+    "s24 ultra"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s25",
+   "name": "Galaxy S25",
+   "release_year": 2025,
+   "aliases": [
+    "galaxy s25",
+    "s25"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-s25-ultra",
+   "name": "Galaxy S25 Ultra",
+   "release_year": 2025,
+   "aliases": [
+    "s25 ultra"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-a54",
+   "name": "Galaxy A54",
+   "release_year": 2023,
+   "aliases": [
+    "a54"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/samsung/galaxy-a55",
+   "name": "Galaxy A55",
+   "release_year": 2024,
+   "aliases": [
+    "a55"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/xiaomi/redmi-note-13-pro",
+   "name": "Redmi Note 13 Pro",
+   "release_year": 2024,
+   "aliases": [
+    "redmi note 13 pro"
+   ],
+   "notes": []
+  },
+  {
+   "id": "phone/xiaomi/redmi-note-12-pro",
+   "name": "Redmi Note 12 Pro",
+   "release_year": 2023,
+   "aliases": [
+    "redmi note 12 pro"
+   ],
+   "notes": []
+  }
+ ]
+}
