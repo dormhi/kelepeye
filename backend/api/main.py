@@ -45,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     lock = threading.Lock()
     hits: dict[str, deque] = defaultdict(deque)
 
-    app = FastAPI(title="ikinciel-analiz API", version="0.1.0")
+    app = FastAPI(title="KelepAI API", version="0.1.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origin_regex=r"^chrome-extension://[a-p]{32}$|^http://localhost(:\d+)?$",

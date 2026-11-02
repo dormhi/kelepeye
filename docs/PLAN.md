@@ -1,6 +1,6 @@
-# İkinci El Elektronik Analiz Asistanı — Proje Planı
+# KelepAI — Proje Planı
 
-> Çalışma adı: **ikinciel-analiz** (ürün adı sonra belirlenecek)
+> Ürün adı: **KelepAI** ("kelep-ay" diye okunur; kelepir + AI/eye) · Slogan: *Kelepir mi, kazık mı? KelepAI'a sor.*
 > Durum: Faz 1 MVP kodu tamam (yerel test edildi) · Son güncelleme: 2026-11-02
 
 ## 0. Proje bağlamı ve erişim stratejisi
@@ -128,11 +128,25 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [ ] LLM sağlayıcısı ve kendi modellerinizin rolü (ör. çıkarım/NER için kendi model, özet için büyük model)?
 - [ ] Barındırma: kendi sunucu / bulut?
 - [ ] complaintr.com altyapısından (auth, DB, barındırma) yeniden kullanılacak parça var mı?
-- [ ] Ürün adı
+- [x] Ürün adı: **KelepAI** (2026-11-02)
 - [ ] Açık kaynak lisansı: Apache-2.0 (kurumsal katkı ve API ortakları için rahat) mı, AGPL-3.0 (barındırılan kopyaların kodu açması zorunlu) mu? Not: API anahtarları, izin belgeleri ve ortak veri dökümleri repoya girmez.
 - [ ] Repo görünürlüğü: başvurular sürerken private, ilk demo/sürümle public mi?
 
-## 9. Başvuru takibi
+## 9. Marka
+
+- **Ad:** KelepAI. "Kelep-ay" diye okunur; ekler okunuşa göre gelir: *KelepAI'a sor, KelepAI'dan bak, KelepAI'ın önerisi*.
+- **Anlam:** kelepir + AI ("ay" sesi aynı zamanda İngilizce *eye*, yani göz). Ürünün işi gerçek kelepiri sahte kelepirden ayırmak.
+- **Slogan:** *Kelepir mi, kazık mı? KelepAI'a sor.* Yan sloganlar: "Kelepiri gör, kazığı sez." · "Almadan önce bir göz at."
+- **Logo fikri:** göz biçimi, gözbebeği fiyat etiketi ya da ₺ işareti. Renkler: koyu lacivert ve fırsat yeşili.
+- **Teknik adlar:** GitHub `dormhi/kelepai`, alan adı adayları `kelepai.com` / `kelepai.com.tr` / `kelepai.app`.
+- **Savunma amaçlı alınabilecekler:** `kelepeye.com`, `@kelepeye` (alternatif yazım).
+- **Kontrol listesi:**
+  - [ ] TÜRKPATENT tescil araştırması: sınıf 9, 35, 42
+  - [ ] Alan adları
+  - [ ] Chrome Web Store'da ad çakışması
+  - [ ] Sosyal medya kullanıcı adları
+
+## 10. Başvuru takibi
 
 | Kurum | Ne isteniyor | Durum |
 |---|---|---|

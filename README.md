@@ -1,4 +1,6 @@
-# ikinciel-analiz
+# KelepAI
+
+> **Kelepir mi, kazık mı? KelepAI'a sor.**
 
 Sahibinden ve Letgo'daki ikinci el bilgisayar/elektronik ilanlarını (ekran kartı, işlemci, laptop, masaüstü, telefon) analiz eden,
 yapay zeka destekli Chrome eklentisi. İlanı, sıfır piyasa fiyatını, ikinci el emsalleri, forum bilgisini ve mağaza yorumlarını
