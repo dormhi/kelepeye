@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "listing.schema.json",
+  "title": "Listing",
+  "description": "Eklentinin ilan sayfasından çıkardığı normalize ilan. Kişisel veri (satıcı adı, telefon, profil linki) İÇERMEZ.",
+  "version": "0.1.0",
+  "type": "object",
+  "required": ["source", "listing_id", "url", "title", "price", "currency", "category", "description"],
+  "properties": {
+    "source": { "enum": ["sahibinden", "letgo"] },
+    "listing_id": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "title": { "type": "string" },
+    "price": { "type": "number", "minimum": 0 },
+    "currency": { "enum": ["TRY", "USD", "EUR"] },
+    "category": { "enum": ["gpu", "cpu", "laptop", "desktop", "phone", "other"] },
+    "description": { "type": "string" },
+    "attributes": {
+      "type": "object",
+      "description": "Platformun yapılandırılmış özellik tablosu (ör. Marka, Model, Durumu, Garanti).",
+      "additionalProperties": { "type": "string" }
+    },
+    "city": { "type": "string" },
+    "posted_at": { "type": "string", "format": "date" },
+    "seller_type": { "enum": ["individual", "store", "unknown"] },
+    "image_count": { "type": "integer", "minimum": 0 },
+    "user_context": {
+      "type": "object",
+      "description": "Opsiyonel: kullanıcının kendi sistemi/amacı (darboğaz analizi için).",
+      "properties": {
+        "use_case": { "enum": ["gaming", "rendering", "ml", "office", "mining", "unknown"] },
+        "target_resolution": { "enum": ["1080p", "1440p", "4k", "unknown"] },
+        "current_cpu": { "type": "string" },
+        "current_gpu": { "type": "string" },
+        "budget_max": { "type": "number" }
+      }
+    }
+  },
+  "additionalProperties": false
+}
