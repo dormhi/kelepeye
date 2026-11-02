@@ -3,6 +3,17 @@
 > Çalışma adı: **ikinciel-analiz** (ürün adı sonra belirlenecek)
 > Durum: Faz 1 MVP kodu tamam (yerel test edildi) · Son güncelleme: 2026-11-02
 
+## 0. Proje bağlamı ve erişim stratejisi
+
+- **Statü:** complaintr.com ekibi bünyesinde, ekip liderinin mentorluğu ve yapay zeka API desteğiyle yürütülen bir girişim. Bireysel hobi projesi değil; kurumsal başvurularla ilerleyen ticari bir ürün.
+- **Model:** Açık kaynak ve kullanıcıya ücretsiz sunulması planlanıyor.
+- **Veri erişimi tamamen resmi yollardan:**
+  - **Sahibinden:** Kurumsal API başvurusu. Sahibinden daha önce araç ilanlarını yapay zekayla değerlendiren bir ürüne onay verip API sağladı; emsal fiyat ve ilan verisinin ana kaynağı bu API olacak.
+  - **Letgo:** Resmi başvuru gönderilecek; API politikası henüz bilinmiyor.
+  - **Forumlar:** Yusuf İpek (mentor) kendi forumundan erişim talep edilebileceğini söyledi; forum sahipleri önce **somut bir ürün** görmek istiyor. Diğer forumlara da kurumsal başvuru yapılacak.
+  - **Fiyat karşılaştırma ve Google:** Kurumsal API başvurusu ile.
+- **Sonuç:** Her veri kaynağı bir "resmi API adaptörü" olarak eklenir. Eklentinin açık sayfayı okuması kullanıcı tarafında, API gelene kadar geçerli bir yol olarak kalır.
+
 ## 1. Hedef
 
 Sahibinden, Letgo (sonra Dolap, Facebook Marketplace vb.) üzerinde **bilgisayar ve elektronik** ilanlarını
@@ -105,7 +116,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - Forum iddiaları kaynak linki olmadan gösterilmez.
 
 ## 7. Riskler ve dikkat edilecekler
-1. **Sahibinden/Letgo kullanım koşulları:** Platformlar toplu otomatik veri çekmeyi (crawling) yasaklıyor ve bot korumaları sert. Eklentinin kullanıcının *zaten açtığı* sayfayı okuması güvenli bölge; arka planda toplu ilan taraması hukuki ve teknik risk. Emsal verisini bu yüzden opt-in kullanıcı katkısı + izinli kaynaklarla kurmayı öneriyorum.
+1. **Sahibinden/Letgo verisi:** Toplu ilan verisi yalnızca resmi API ile alınacak (kurumsal başvuru, §0). API onayı gelene kadar emsaller, eklentinin kullanıcının açtığı sayfadan okuduğu ve kullanıcı onayıyla paylaşılan fiyatlardan oluşur. API gelince `backend/api/providers/` altına resmi adaptör eklenir ve sayfa okumaya bağımlılık azalır.
 2. **Google yorumları:** Resmi Places API yer başına en fazla 5 yorum döndürüyor ve ürün yorumu değil mekân yorumu veriyor; "tamamını" toplamak ToS ihlali olur. Ürün yorumu için Hepsiburada/Trendyol/Amazon TR ile ortaklık ya da forumlar daha verimli olabilir.
 3. **Forum izinleri:** İzin yazılı ve kapsamı net olmalı (ticari kullanım, saklama, gösterim, atıf). Mümkünse dump/API istenmeli; scraping yükü ve kırılganlık azalır.
 4. **KVKK:** İlan sahibinin kişisel verisi (isim, telefon) backend'e gönderilmez; parser bu alanları atar.
@@ -116,5 +127,20 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [x] Backend dili: Python/FastAPI (uygulandı)
 - [ ] LLM sağlayıcısı ve kendi modellerinizin rolü (ör. çıkarım/NER için kendi model, özet için büyük model)?
 - [ ] Barındırma: kendi sunucu / bulut?
-- [ ] complaintr.com altyapısından (auth, DB, scraping altyapısı) yeniden kullanılacak parça var mı?
-- [ ] Ürün adı ve repo görünürlüğü (private öneriliyor)
+- [ ] complaintr.com altyapısından (auth, DB, barındırma) yeniden kullanılacak parça var mı?
+- [ ] Ürün adı
+- [ ] Açık kaynak lisansı: Apache-2.0 (kurumsal katkı ve API ortakları için rahat) mı, AGPL-3.0 (barındırılan kopyaların kodu açması zorunlu) mu? Not: API anahtarları, izin belgeleri ve ortak veri dökümleri repoya girmez.
+- [ ] Repo görünürlüğü: başvurular sürerken private, ilk demo/sürümle public mi?
+
+## 9. Başvuru takibi
+
+| Kurum | Ne isteniyor | Durum |
+|---|---|---|
+| Sahibinden | Kurumsal ilan/fiyat API'si | ⬜ Mail gönderilecek |
+| Letgo | Kurumsal API | ⬜ Mail gönderilecek |
+| Donanım Arşivi (Yusuf İpek) | Forum içerik erişimi (tercihen döküm/API) | ⏳ Talep edildi; somut ürün/demo bekleniyor |
+| DonanımHaber | Forum içerik erişimi | ⬜ |
+| Techolay | Forum içerik erişimi | ⬜ |
+| Akakçe / Cimri / Epey | Sıfır fiyat API'si | ⬜ |
+| Google Cloud | Places API (New) kotası | ⬜ |
+| Anthropic | Claude API (ekip lideri desteği) | ⏳ |
