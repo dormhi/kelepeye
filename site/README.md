@@ -11,6 +11,8 @@ Statik HTML/CSS/JS; build adımı, framework, çerez, analiz aracı veya dış k
 | `assets/base.css`, `assets/panel.js`, `assets/theme.js` | Ortak tasarım belirteçleri, panel çizimi, tema |
 | `tools/build_demo_data.py` | `data.js` üreticisi (yayına girmez) |
 
+`tools/` ve bu README yayına girmez.
+
 ## Demo verisi
 
 Demo ilanları ve örnek fiyatlar tek yerde durur: `extension/demo/`. Değiştirdikten sonra:
@@ -37,6 +39,9 @@ Kurulum (bir kez):
 1. GitHub → repo → Settings → Pages → Source: **Deploy from a branch**, Branch: **web** / **(root)**.
 2. DNS: `dormhi.com` alan adında `kelepeye` için `CNAME` kaydı → `dormhi.github.io`.
 3. Pages ayarında özel alan adı `kelepeye.dormhi.com` görünür (`CNAME` dosyasından gelir); sertifika oluşunca **Enforce HTTPS** açılır.
+
+**Dakika kotası dolarsa:** Repo → Settings → Secrets and variables → Actions → Variables → `RUNNER` = `self-hosted`.
+İş akışları kayıtlı self-hosted runner'da çalışır; değişken silinince GitHub sunucularına döner.
 
 ## Yasal notlar
 

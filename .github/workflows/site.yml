@@ -11,7 +11,8 @@ permissions:
 concurrency: { group: site, cancel-in-progress: true }
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    # Repo değişkeni RUNNER=self-hosted ise kendi makinede çalışır (ör. dakika kotası dolunca); yoksa GitHub sunucusunda.
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: web dalına yayınla
@@ -21,7 +22,7 @@ jobs:
         run: |
           cp -r site "$RUNNER_TEMP/out"
           cd "$RUNNER_TEMP/out"
-          rm -rf tools
+          rm -rf tools README.md
           touch .nojekyll
           git init -q -b web
           git config user.name "github-actions[bot]"

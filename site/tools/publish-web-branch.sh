@@ -6,7 +6,7 @@ ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$ROOT"
 OUT="$(mktemp -d)"; IDX="$(mktemp)"; trap 'rm -rf "$OUT" "$IDX"' EXIT
 cp -R site/. "$OUT/"
-rm -rf "$OUT/tools"
+rm -rf "$OUT/tools" "$OUT/README.md"
 touch "$OUT/.nojekyll"
 rm -f "$IDX"
 GIT_INDEX_FILE="$IDX" git --work-tree="$OUT" add -A
