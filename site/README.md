@@ -29,10 +29,12 @@ python3 -m http.server 4173 --directory site
 
 ## Yayın
 
-`main` dalında `site/` değişince `.github/workflows/site.yml` içeriği `gh-pages` dalına yayınlar.
+`main` dalında `site/` değişince `.github/workflows/site.yml` içeriği `web` dalına yayınlar.
+`web` dalı yalnızca yayın içindir ve her yayında baştan yazılır; değişiklikler her zaman `main` dalındaki `site/` klasöründe yapılır.
+Yerelden elle yayınlamak için: `site/tools/publish-web-branch.sh` (yerel `web` dalını günceller, ardından `git push -f origin web`).
 Kurulum (bir kez):
 
-1. GitHub → repo → Settings → Pages → Source: **Deploy from a branch**, Branch: **gh-pages** / **(root)**.
+1. GitHub → repo → Settings → Pages → Source: **Deploy from a branch**, Branch: **web** / **(root)**.
 2. DNS: `dormhi.com` alan adında `kelepeye` için `CNAME` kaydı → `dormhi.github.io`.
 3. Pages ayarında özel alan adı `kelepeye.dormhi.com` görünür (`CNAME` dosyasından gelir); sertifika oluşunca **Enforce HTTPS** açılır.
 

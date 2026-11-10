@@ -98,7 +98,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [ ] Gerçek Claude API anahtarıyla anlatım katmanının denenmesi
 - [ ] 100 gerçek ilanlık değerlendirme seti (elle etiketlenmiş: makul fiyat + karar)
 
-- [x] Site: kelepeye.dormhi.com tanıtım sayfası + `/demo` (kurgusal ilan sitesi üzerinde eklenti akışı), `site/`, `gh-pages` dalından yayın (2026-11-10)
+- [x] Site: kelepeye.dormhi.com tanıtım sayfası + `/demo` (kurgusal ilan sitesi üzerinde eklenti akışı), `site/`, `web` dalından yayın (2026-11-10)
 - [x] Demo modu: panelde "Örnek ilanlarla dene", 5 kurgusal senaryo, ayrı demo veritabanı (`extension/demo/`) (2026-11-10)
 
 **Ajanlara notlar (2026-11-10):**
