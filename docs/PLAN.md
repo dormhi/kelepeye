@@ -107,7 +107,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 ### Faz 3 — Telefon + emsal fiyat + ürünleşme (4+ hafta)
 - [ ] Telefon kategorisi (pil sağlığı, IMEI kayıt durumu uyarısı, yurt dışı cihaz, iCloud/FRP kilidi riskleri)
 - [ ] Emsal fiyat havuzu ve fiyat geçmişi grafikleri
-- [ ] Kullanıcı hesabı, kota, ödeme (freemium)
+- [ ] Gelir: bağlamsal reklam alanı (eklenti panelinde, §11 kurallarıyla); kullanıcı hesabı/kota yalnızca gerekirse
 - [ ] Chrome Web Store yayını
 
 ## 6. Değerlendirme (eval) yaklaşımı
@@ -129,7 +129,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [ ] Barındırma: kendi sunucu / bulut?
 - [ ] complaintr.com altyapısından (auth, DB, barındırma) yeniden kullanılacak parça var mı?
 - [x] Ürün adı: **KelepEye**, alan adı kelepeye.com (2026-11-02)
-- [ ] Açık kaynak lisansı: Apache-2.0 (kurumsal katkı ve API ortakları için rahat) mı, AGPL-3.0 (barındırılan kopyaların kodu açması zorunlu) mu? Not: API anahtarları, izin belgeleri ve ortak veri dökümleri repoya girmez.
+- [x] Açık kaynak lisansı: **AGPL-3.0** (`LICENSE`). Barındırılan kopyalar da kodu açmak zorunda; ileride çift lisans (ticari) seçeneği için repo public olunca katkıcılardan CLA alınacak. API anahtarları, izin belgeleri ve ortak veri dökümleri repoya girmez (2026-11-10).
 - [ ] Repo görünürlüğü: başvurular sürerken private, ilk demo/sürümle public mi?
 
 ## 9. Marka
@@ -160,3 +160,16 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 | Akakçe / Cimri / Epey | Sıfır fiyat API'si | ⬜ |
 | Google Cloud | Places API (New) kotası | ⬜ |
 | Anthropic | Claude API (ekip lideri desteği) | ⏳ |
+
+**Her API/izin başvurusunda sorulacak:** Ürün ücretsiz ve açık kaynak, gelir bağlamsal reklamdan (§11). Verinin reklam gösterilen bir arayüzde kullanılmasına ve ticari kullanıma izin var mı? Atıf/gösterim koşulları neler?
+
+## 11. Gelir modeli
+
+Ürün ücretsiz ve açık kaynak (AGPL-3.0); gelir ileride eklenti panelindeki küçük, bağlamsal reklamlardan. Lisans reklamın kaldırıldığı çatalları engellemez; gelirin korunması marka tescili (§9), resmi veri erişimi ve backend ile sağlanır.
+
+**Kurallar:**
+1. **Karar bağımsızlığı:** Reklam ve reklamveren bilgisi deterministik karar motoruna, fiyat tahminine ve LLM anlatımına hiçbir şekilde girdi olmaz. Analiz kodu reklam modülünü import etmez; bu bir testle korunur.
+2. **Ayrı ve etiketli:** Reklam, karar/fiyat kartından görsel olarak ayrı bir alanda durur ve "Reklam" olarak etiketlenir. Satış ortaklığı (affiliate) linkleri de aynı şekilde işaretlenir.
+3. **Yalnızca kendi arayüzümüzde:** Reklam sahibinden/letgo sayfalarının içine enjekte edilmez; yalnızca eklentinin kendi panelinde gösterilir (Chrome Web Store politikası).
+4. **Takipsiz, bağlamsal:** Kullanıcı profillenmez, izleyen reklam ağı kullanılmaz. Reklam yalnızca bakılan ilanın kategorisine göre seçilir (ör. ekran kartı ilanında termal macun). KVKK ve "kişisel veri toplanmaz" ilkesiyle uyumlu.
+5. **Kaynak koşulları:** Reklam, verisinin yanında gösterimi sözleşmeyle yasaklanmış bir kaynağın (API/forum) içeriğiyle aynı ekranda gösterilmez (§10'daki başvuru notu).

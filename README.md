@@ -81,3 +81,7 @@ NODE_PATH=$(npm root -g) node extension/tests/e2e.mjs
 ```
 
 Plan ve ilerleme: [docs/PLAN.md](docs/PLAN.md)
+
+## Lisans
+
+[AGPL-3.0](LICENSE). "KelepEye" adı ve logosu lisansa dahil değildir; çatallanan sürümler bu adı kullanamaz.
