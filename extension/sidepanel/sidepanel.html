@@ -14,7 +14,20 @@
 
   <section id="view-empty" class="card muted">
     <p>Sahibinden veya Letgo'da bir bilgisayar/elektronik ilanı aç. İlan algılanınca burada analiz görünecek.</p>
+    <button id="btn-demo" class="secondary">Örnek ilanlarla dene</button>
   </section>
+
+  <section id="view-demo" class="card" hidden>
+    <h2>Örnek ilanlar</h2>
+    <p class="muted small">Bu ilanlar kurgusaldır; fiyat verisi örnektir. Bir senaryo seç.</p>
+    <ul id="demo-list" class="demo-list"></ul>
+    <button id="btn-demo-close" class="secondary">Geri</button>
+  </section>
+
+  <div id="demo-banner" class="demo-banner" hidden>
+    <span><b>DEMO</b> · kurgusal ilan, örnek fiyat verisi</span>
+    <span class="demo-actions"><button id="btn-demo-other" class="link">Başka örnek</button><button id="btn-demo-exit" class="link">Çık</button></span>
+  </div>
 
   <section id="view-listing" class="card" hidden>
     <div class="listing-head">

@@ -98,6 +98,13 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [ ] Gerçek Claude API anahtarıyla anlatım katmanının denenmesi
 - [ ] 100 gerçek ilanlık değerlendirme seti (elle etiketlenmiş: makul fiyat + karar)
 
+- [x] Demo modu: panelde "Örnek ilanlarla dene", 5 kurgusal senaryo, ayrı demo veritabanı (`extension/demo/`) (2026-11-10)
+
+**Ajanlara notlar (2026-11-10):**
+- *Karar Modeli Agent:* `overclock` kuralı olumsuzlamayı yakalamıyor. "overclock yapılmadı" ifadesi "Hız aşırtma ile kullanılmış" bulgusu üretiyor. Diğer kurallardaki gibi bir `unless` deseni gerekiyor.
+- *Karar Modeli Agent:* Fiyat adil değerin çok altındayken ve ilanda kapora ya da yurt dışı cihaz gibi dolandırıcılık sinyalleri varken "Fiyat piyasanın altında" bulgusu **olumlu** olarak gösteriliyor (demo senaryosu 4). Bu durumda bulgu "şüpheli" olmalı: piyasanın çok altındaki fiyat başlı başına bir dolandırıcılık işareti.
+- *API Agent:* `backend/tests/test_api.py::test_response_matches_shared_schema` `jsonschema` kullanıyor ama paket `backend/pyproject.toml` bağımlılıklarında yok. Temiz kurulumda (CI dahil) test `ModuleNotFoundError` ile düşüyor.
+
 ### Faz 2 — Forum bilgisi + işlemci/laptop (4 hafta)
 - [ ] İzni gelen forumların `start_urls` / döküm verisi ile doldurulması (altyapı hazır)
 - [ ] BM25'e ek olarak embedding tabanlı arama (pgvector) — Postgres geçişiyle

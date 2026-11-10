@@ -68,3 +68,14 @@ label.check { display: flex; gap: 8px; align-items: flex-start; }
 .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; margin: 8px auto; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 footer { margin-top: 12px; }
+
+/* Demo modu */
+#view-empty button { margin-top: 8px; }
+.demo-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.demo-list button { width: 100%; text-align: left; display: block; }
+.demo-list .d-title { font-weight: 600; }
+.demo-list .d-sub { display: flex; justify-content: space-between; gap: 8px; }
+.demo-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--info-bg); border: 1px dashed var(--accent); border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+.demo-actions { display: flex; gap: 4px; }
+button.link { border: none; background: none; color: var(--accent); padding: 2px 4px; text-decoration: underline; }

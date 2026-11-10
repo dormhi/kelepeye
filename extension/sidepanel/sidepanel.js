@@ -2,7 +2,8 @@
 // Tüm dinamik içerik textContent ile yazılır (ilan metni güvenilmez veridir).
 
 const $ = (id) => document.getElementById(id);
-const VIEWS = ["view-empty", "view-listing", "view-loading", "view-error", "view-result", "view-settings"];
+const VIEWS = ["view-empty", "view-listing", "view-loading", "view-error", "view-result", "view-settings", "view-demo"];
+const DEMO = "demo";
 const VERDICT = {
   buy: ["AL", "Fiyat ve durum makul."],
   negotiate: ["PAZARLIK YAP", "Teklif fiyatıyla başla, vazgeçme fiyatını aşma."],
@@ -14,6 +15,7 @@ const SOURCE = { donanimarsivi: "Donanım Arşivi", donanimhaber: "DonanımHaber
 
 let tabId = null;
 let settings = null;
+let demoMode = false; // true iken sekme olayları paneli gerçek sekmeye geri çekmez
 
 const tl = (x) => (x == null ? "—" : Math.round(x).toLocaleString("tr-TR") + " TL");
 const el = (tag, cls, text) => {
@@ -24,19 +26,21 @@ const el = (tag, cls, text) => {
 };
 function show(...ids) {
   VIEWS.forEach((v) => ($(v).hidden = !ids.includes(v)));
+  $("demo-banner").hidden = !(demoMode && !ids.includes("view-demo") && !ids.includes("view-settings"));
 }
 const send = (msg) => chrome.runtime.sendMessage(msg);
 
 async function activeTabId() {
   // ?tabId= parametresi: panelin ayrı sekmede açıldığı geliştirme/test senaryosu için
   const forced = new URLSearchParams(location.search).get("tabId");
-  if (forced) return Number(forced);
+  if (forced) return forced === DEMO ? DEMO : Number(forced);
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return tab ? tab.id : null;
 }
 
 async function refresh() {
-  tabId = await activeTabId();
+  tabId = demoMode ? DEMO : await activeTabId();
+  if (tabId === DEMO) demoMode = true;
   if (tabId == null) return show("view-empty");
   const st = await send({ type: "get-state", tabId });
   if (!st || !st.listing) return show("view-empty");
@@ -164,6 +168,47 @@ function renderBar(p) {
   }
 }
 
+// ---------------- Demo modu
+let demoListings = null;
+async function loadDemoListings() {
+  if (!demoListings) {
+    const res = await fetch(chrome.runtime.getURL("demo/listings.json"));
+    demoListings = (await res.json()).listings;
+  }
+  return demoListings;
+}
+
+async function openDemoPicker() {
+  const items = await loadDemoListings();
+  const list = $("demo-list");
+  list.replaceChildren(...items.map((d, i) => {
+    const b = el("button");
+    b.dataset.index = String(i);
+    const sub = el("div", "d-sub small muted");
+    sub.append(el("span", null, d.listing.title), el("span", null, tl(d.listing.price)));
+    b.append(el("div", "d-title", d.demo_title), sub, el("div", "small muted", d.demo_hint));
+    b.onclick = () => startDemo(i);
+    const li = el("li");
+    li.append(b);
+    return li;
+  }));
+  show("view-demo");
+}
+
+async function startDemo(i) {
+  const items = await loadDemoListings();
+  await send({ type: "set-demo", listing: items[i].listing });
+  demoMode = true;
+  tabId = DEMO;
+  renderListing(items[i].listing);
+  runAnalyze(false);
+}
+
+function exitDemo() {
+  demoMode = false;
+  refresh();
+}
+
 // ---------------- Ayarlar
 function fillSettings() {
   $("s-backend").value = settings.backendUrl;
@@ -208,12 +253,16 @@ $("btn-close-settings").onclick = () => refresh();
 $("btn-save").onclick = () => saveSettings();
 $("btn-analyze").onclick = () => runAnalyze(false);
 $("btn-reanalyze").onclick = () => runAnalyze(true);
+$("btn-demo").onclick = () => openDemoPicker();
+$("btn-demo-other").onclick = () => openDemoPicker();
+$("btn-demo-close").onclick = () => refresh();
+$("btn-demo-exit").onclick = () => exitDemo();
 
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg.type === "listing-updated" && msg.tabId === tabId) refresh();
 });
-chrome.tabs.onActivated.addListener(() => refresh());
-chrome.tabs.onUpdated.addListener((id, info) => { if (id === tabId && info.status === "complete") refresh(); });
+chrome.tabs.onActivated.addListener(() => { if (!demoMode) refresh(); });
+chrome.tabs.onUpdated.addListener((id, info) => { if (!demoMode && id === tabId && info.status === "complete") refresh(); });
 
 (async () => {
   settings = await send({ type: "get-settings" });

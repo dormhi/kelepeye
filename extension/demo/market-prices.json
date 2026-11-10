@@ -1,0 +1,11 @@
+{
+  "_note": "ÖRNEK sıfır fiyatlar (demo). Gerçek piyasa verisi değildir; yalnızca demo veritabanına yüklenir.",
+  "source": "örnek veri",
+  "prices": [
+    { "product_id": "gpu/nvidia/rtx-3080-10gb", "price": 24000 },
+    { "product_id": "gpu/nvidia/rtx-4070-super", "price": 30000 },
+    { "product_id": "gpu/nvidia/rtx-4080-super", "price": 52000 },
+    { "product_id": "phone/apple/iphone-16-pro", "price": 85000 },
+    { "product_id": "cpu/amd/ryzen-7-5800x3d", "price": 14000 }
+  ]
+}

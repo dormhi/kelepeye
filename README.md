@@ -35,6 +35,24 @@ cd backend && API_KEYS=dev ADMIN_KEY=degistir ANTHROPIC_API_KEY=... uvicorn api.
 Eklenti: `chrome://extensions` → Geliştirici modu → **Paketlenmemiş öğe yükle** → `extension/` klasörü.
 Side panel'deki ⚙ Ayarlar'dan API anahtarını (`dev`) ve kendi sistemini (darboğaz analizi için) gir.
 
+### Demo modu
+
+Gerçek ilan sayfası ve piyasa verisi olmadan ürünü göstermek için:
+
+```bash
+extension/demo/start-backend.sh
+```
+
+Bu komut backend'i ayrı bir demo veritabanıyla (`data/demo.db`) başlatır ve `extension/demo/market-prices.json` içindeki örnek sıfır fiyatları yükler.
+Ardından eklenti panelinde **Örnek ilanlarla dene** düğmesine basılır. Beş kurgusal senaryo vardır: riskli kart, temiz kart, darboğaz, dolandırıcılık şüphesi, pinleri düzeltilmiş işlemci.
+Demo ilanları ve fiyatları kurgusaldır, panelde **DEMO** etiketiyle gösterilir ve emsal havuzuna hiçbir zaman eklenmez.
+
+Demo testi (demo backend'i çalışırken):
+
+```bash
+NODE_PATH=$(npm root -g) node extension/tests/demo.mjs
+```
+
 ### Ortam değişkenleri
 
 | Değişken | Açıklama |

@@ -17,6 +17,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 });
 
+export const DEMO = "demo";
 const key = (tabId) => `tab:${tabId}`;
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -32,6 +33,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse(st[key(msg.tabId)] || null);
     } else if (msg.type === "analyze") {
       sendResponse(await analyze(msg.tabId, msg.force));
+    } else if (msg.type === "set-demo") {
+      // Demo modu: kurgusal ilan sabit "demo" anahtarında tutulur; gerçek sekmelerle karışmaz.
+      await chrome.storage.session.set({ [key(DEMO)]: { listing: msg.listing, analysis: null, demo: true, at: Date.now() } });
+      sendResponse({ ok: true });
     } else if (msg.type === "get-settings") {
       sendResponse(await getSettings());
     }
@@ -53,13 +58,15 @@ async function analyze(tabId, force) {
   if (st.analysis && !force) return { analysis: st.analysis };
 
   const settings = await getSettings();
-  const listing = { ...st.listing, user_context: cleanUserContext(settings.userContext) };
+  // Demo ilanı kendi kullanıcı bağlamını taşıyabilir (ör. darboğaz senaryosu); yoksa ayarlardaki sistem kullanılır.
+  const listing = { ...st.listing, user_context: (st.demo && st.listing.user_context) || cleanUserContext(settings.userContext) };
   if (!listing.user_context) delete listing.user_context;
   try {
     const res = await fetch(settings.backendUrl.replace(/\/$/, "") + "/v1/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(settings.apiKey ? { "X-API-Key": settings.apiKey } : {}) },
-      body: JSON.stringify({ listing, share_price: !!settings.sharePrice, use_cache: !force }),
+      // Demo ilanlarının fiyatı emsal havuzuna asla eklenmez.
+      body: JSON.stringify({ listing, share_price: !st.demo && !!settings.sharePrice, use_cache: !force }),
     });
     if (!res.ok) {
       const body = await res.text();

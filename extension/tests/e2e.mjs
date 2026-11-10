@@ -14,9 +14,9 @@ const fixture = readFileSync(path.join(here, "fixtures", "sahibinden_gpu.html"),
 const shots = process.env.SHOT_DIR || tmpdir();
 
 const ctx = await chromium.launchPersistentContext(mkdtempSync(path.join(tmpdir(), "ext-")), {
-  headless: true,
-  channel: "chromium", // yeni headless mod: eklenti desteği
-  args: [`--disable-extensions-except=${extPath}`, `--load-extension=${extPath}`],
+  // Eklentiler yalnızca yeni headless modda yüklenir; bu biçim farklı Playwright sürümlerinde çalışır.
+  headless: false,
+  args: ["--headless=new", `--disable-extensions-except=${extPath}`, `--load-extension=${extPath}`],
 });
 let [sw] = ctx.serviceWorkers();
 if (!sw) sw = await ctx.waitForEvent("serviceworker");

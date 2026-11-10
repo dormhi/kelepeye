@@ -1,0 +1,58 @@
+{
+  "_note": "KURGUSAL demo ilanları. Gerçek bir ilana, satıcıya veya kişiye ait değildir; yalnızca sunum içindir.",
+  "listings": [
+    {
+      "demo_title": "Riskli ekran kartı",
+      "demo_hint": "Fan sesi, fatura yok, 'ufak sorun' ifadesi",
+      "listing": {
+        "source": "sahibinden", "listing_id": "demo-001", "url": "https://kelepeye.com/demo/001",
+        "title": "MSI RTX 3080 Ventus 3X 10GB OC", "price": 15500, "currency": "TRY", "category": "gpu",
+        "description": "Kart 2 yıldır oyunda kullanıldı. Mining yapılmadı.\nFaturası yok, kutusu mevcut.\nUfak bir fan sesi sorunu var, onun dışında sorunsuz.\nAcil satılık.",
+        "attributes": { "Marka": "MSI", "Bellek Kapasitesi": "10 GB", "Durumu": "İkinci El" },
+        "city": "İstanbul", "seller_type": "individual", "image_count": 4
+      }
+    },
+    {
+      "demo_title": "Temiz, garantili kart",
+      "demo_hint": "Faturalı, kutulu, garantisi devam ediyor",
+      "listing": {
+        "source": "sahibinden", "listing_id": "demo-002", "url": "https://kelepeye.com/demo/002",
+        "title": "Asus Dual RTX 4070 Super 12GB", "price": 21500, "currency": "TRY", "category": "gpu",
+        "description": "8 ay önce aldım, monitör değiştirince üst modele geçtim.\nFaturası ve kutusu mevcut, garantisi 2027'ye kadar devam ediyor.\nHiçbir sorunu yok, sadece oyunda kullanıldı.",
+        "attributes": { "Marka": "Asus", "Bellek Kapasitesi": "12 GB", "Durumu": "İkinci El" },
+        "city": "Ankara", "seller_type": "individual", "image_count": 6
+      }
+    },
+    {
+      "demo_title": "Sisteme göre darboğaz",
+      "demo_hint": "Güçlü kart + eski işlemci + 1080p",
+      "listing": {
+        "source": "letgo", "listing_id": "demo-003", "url": "https://kelepeye.com/demo/003",
+        "title": "Gigabyte RTX 4080 Super Gaming OC 16GB", "price": 38000, "currency": "TRY", "category": "gpu",
+        "description": "Temiz kullanıldı, faturalı ve kutulu. Garantisi 14 ay daha devam ediyor.",
+        "attributes": {}, "city": "İzmir", "seller_type": "individual", "image_count": 5,
+        "user_context": { "use_case": "gaming", "target_resolution": "1080p", "current_cpu": "Ryzen 5 2600" }
+      }
+    },
+    {
+      "demo_title": "Dolandırıcılık şüphesi",
+      "demo_hint": "Piyasanın çok altında + kapora + yurt dışı",
+      "listing": {
+        "source": "letgo", "listing_id": "demo-004", "url": "https://kelepeye.com/demo/004",
+        "title": "iPhone 16 Pro 256GB", "price": 24000, "currency": "TRY", "category": "phone",
+        "description": "Yurt dışından geldi, kayıt yapılmadı.\nŞehir dışındayım, kargo ile gönderirim. Ayırmak için kapora gerekli.",
+        "attributes": {}, "city": "Bursa", "seller_type": "individual", "image_count": 1
+      }
+    },
+    {
+      "demo_title": "Pinleri düzeltilmiş işlemci",
+      "demo_hint": "Eğik pin geçmişi, test edilmemiş",
+      "listing": {
+        "source": "sahibinden", "listing_id": "demo-005", "url": "https://kelepeye.com/demo/005",
+        "title": "AMD Ryzen 7 5800X3D", "price": 9000, "currency": "TRY", "category": "cpu",
+        "description": "Montajda birkaç pin eğildi, düzelttim.\nYeni anakart almadığım için test edemedim. Kutusuz.",
+        "attributes": {}, "city": "Eskişehir", "seller_type": "individual", "image_count": 2
+      }
+    }
+  ]
+}
