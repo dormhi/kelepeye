@@ -115,7 +115,6 @@ window.KELEPEYE_DEMO = {
     "summary": "Karar: PAZARLIK YAP — GeForce RTX 3080 10GB. İlan fiyatı 15.500 TL, bence olması gereken fiyat 13.800 TL (güncel sıfır fiyat (örnek veri) üzerinden 2 yıllık kullanım amortismanı; ilandaki risklerden toplam %13 indirim). 12.700 TL teklif et. 14.500 TL üzerini kabul etmezse alma. Gözümden düşüren noktalar: \"Mining yapılmadı.\" → 'mining yapılmadı' beyanı doğrulanamaz; \"Ufak bir fan sesi sorunu var, onun dışında sorunsuz.\" → fan sorunu / değişimi; \"Faturası yok, kutusu mevcut.\" → fatura yok.",
     "meta": {
      "engine_version": "0.1.0",
-     "generated_at": "2026-11-10T08:34:45.145509+00:00",
      "narrator": "template"
     }
    }
@@ -195,7 +194,6 @@ window.KELEPEYE_DEMO = {
     "summary": "Karar: AL — GeForce RTX 4070 Super. İlan fiyatı 21.500 TL, bence olması gereken fiyat 25.600 TL (güncel sıfır fiyat (örnek veri) üzerinden 8 aylık kullanım amortismanı). Fiyat makul. Yine de 19.800 TL teklif ederek başla; satıcı direnirse ilan fiyatından alınabilir. Olumlu: garanti devam ediyor, fiyat piyasanın altında.",
     "meta": {
      "engine_version": "0.1.0",
-     "generated_at": "2026-11-10T08:34:45.148166+00:00",
      "narrator": "template"
     }
    }
@@ -298,7 +296,6 @@ window.KELEPEYE_DEMO = {
     "summary": "Karar: PAZARLIK YAP — GeForce RTX 4080 Super. İlan fiyatı 38.000 TL, bence olması gereken fiyat 40.600 TL (güncel sıfır fiyat (örnek veri) üzerinden 1 yıllık kullanım amortismanı). 35.000 TL teklif et. 42.600 TL üzerini kabul etmezse alma. Olumlu: garanti devam ediyor, fiyat piyasanın altında. Ryzen 5 2600 ile GeForce RTX 4080 Super 1080p çözünürlükte ciddi darboğaz yapar (%56+ kayıp). Önce işlemci yükseltmesi düşünülmeli. Daha yüksek çözünürlükte (1440p/4K) darboğaz azalır.",
     "meta": {
      "engine_version": "0.1.0",
-     "generated_at": "2026-11-10T08:34:45.148661+00:00",
      "narrator": "template"
     }
    }
@@ -376,7 +373,6 @@ window.KELEPEYE_DEMO = {
     "summary": "Karar: ALMA — iPhone 16 Pro. İlan fiyatı 36.000 TL, bence olması gereken fiyat 31.800 TL (güncel sıfır fiyat (örnek veri) üzerinden 2 yıllık kullanım amortismanı (tahmini); ilandaki risklerden toplam %35 indirim). Bu ilanı önermiyorum. Yine de değerlendireceksen en fazla 33.400 TL öde. Gözümden düşüren noktalar: \"Ayırmak için kapora gerekli.\" → kapora / ön ödeme talebi; \"Yurt dışından geldi, kayıt yapılmadı.\" → imei kaydı / yurt dışı cihaz.",
     "meta": {
      "engine_version": "0.1.0",
-     "generated_at": "2026-11-10T08:34:45.148962+00:00",
      "narrator": "template"
     }
    }
@@ -469,7 +465,6 @@ window.KELEPEYE_DEMO = {
     "summary": "Karar: ALMA — Ryzen 7 5800X3D. İlan fiyatı 9.000 TL, bence olması gereken fiyat 2.700 TL (güncel sıfır fiyat (örnek veri) üzerinden 2.5 yıllık kullanım amortismanı (tahmini); ilandaki risklerden toplam %70 indirim). Bu ilanı önermiyorum. Yine de değerlendireceksen en fazla 2.800 TL öde. Gözümden düşüren noktalar: \"Yeni anakart almadığım için test edemedim.\" → ürün test edilmemiş; \"Montajda birkaç pin eğildi, düzelttim.\" → eğik/kırık pin; Fiyat piyasanın üstünde.",
     "meta": {
      "engine_version": "0.1.0",
-     "generated_at": "2026-11-10T08:34:45.149246+00:00",
      "narrator": "template"
     }
    }

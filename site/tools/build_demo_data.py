@@ -33,12 +33,15 @@ def build() -> dict:
         pid = match.product.id if match else None
         ctx = AnalysisContext(product_id=pid, product_confidence=match.confidence if match else None,
                               new_market_price=prices.get(pid), new_market_source=market["source"] if pid in prices else None)
-        analysis = analyze(listing, ctx)
+        analysis = json.loads(analyze(listing, ctx).model_dump_json(exclude_none=True))
+        # Zaman damgası çıkarılır: aynı girdi her zaman aynı dosyayı üretsin (CI karşılaştırması).
+        analysis.get("meta", {}).pop("generated_at", None)
+        analysis.pop("generated_at", None)
         scenarios.append({
             "title": item["demo_title"],
             "hint": item["demo_hint"],
             "listing": listing.model_dump(exclude_none=True),
-            "analysis": json.loads(analysis.model_dump_json(exclude_none=True)),
+            "analysis": analysis,
         })
     return {"engine_version": __version__, "scenarios": scenarios}
 
