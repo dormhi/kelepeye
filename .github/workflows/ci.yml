@@ -10,3 +10,5 @@ jobs:
       - run: pip install -e decision-engine -e backend -e ingestion pytest
       - run: pytest -q decision-engine/tests backend/tests ingestion/tests
         env: { KARAR_LLM: "off" }
+      - name: Demo sitesi verisi güncel mi
+        run: python site/tools/build_demo_data.py && git diff --exit-code site/demo/data.js

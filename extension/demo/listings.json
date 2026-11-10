@@ -29,17 +29,17 @@
       "listing": {
         "source": "letgo", "listing_id": "demo-003", "url": "https://kelepeye.com/demo/003",
         "title": "Gigabyte RTX 4080 Super Gaming OC 16GB", "price": 38000, "currency": "TRY", "category": "gpu",
-        "description": "Temiz kullanıldı, faturalı ve kutulu. Garantisi 14 ay daha devam ediyor.",
+        "description": "1 yıl önce aldım, temiz kullanıldı. Faturalı ve kutulu, garantisi devam ediyor.",
         "attributes": {}, "city": "İzmir", "seller_type": "individual", "image_count": 5,
         "user_context": { "use_case": "gaming", "target_resolution": "1080p", "current_cpu": "Ryzen 5 2600" }
       }
     },
     {
       "demo_title": "Dolandırıcılık şüphesi",
-      "demo_hint": "Piyasanın çok altında + kapora + yurt dışı",
+      "demo_hint": "Kapora talebi + kayıtsız yurt dışı cihaz",
       "listing": {
         "source": "letgo", "listing_id": "demo-004", "url": "https://kelepeye.com/demo/004",
-        "title": "iPhone 16 Pro 256GB", "price": 24000, "currency": "TRY", "category": "phone",
+        "title": "iPhone 16 Pro 256GB", "price": 36000, "currency": "TRY", "category": "phone",
         "description": "Yurt dışından geldi, kayıt yapılmadı.\nŞehir dışındayım, kargo ile gönderirim. Ayırmak için kapora gerekli.",
         "attributes": {}, "city": "Bursa", "seller_type": "individual", "image_count": 1
       }

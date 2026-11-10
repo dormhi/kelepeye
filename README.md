@@ -14,6 +14,7 @@ birleştirip **AL / PAZARLIK YAP / ALMA** kararı, *olması gereken fiyat*, *tek
 | `ingestion/` | İzinli forum kaynaklarından veri toplama, döküm ve fiyat içe aktarma |
 | `shared/` | Modüller arası JSON şemaları ve veritabanı şeması |
 | `docs/` | Plan ve ajan görev tanımları |
+| `site/` | Tanıtım sayfası ve uygulamalı demo (kelepeye.dormhi.com) |
 
 ## Nasıl çalışır
 

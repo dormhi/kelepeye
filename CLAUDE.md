@@ -6,7 +6,7 @@ Ayrıntılı plan: `docs/PLAN.md`.
 **Bağlam:** complaintr.com ekibi bünyesinde, mentor ve API desteğiyle yürüyen bir girişim; ticari ama açık kaynak ve ücretsiz olması planlanan bir ürün. Tüm veri erişimi resmi yollardan (kurumsal API başvuruları, forum sahiplerinin izni). Yeni bir veri kaynağı her zaman bir resmi API/izin adaptörü olarak eklenir — bkz. `docs/PLAN.md` §0 ve §10. Marka kullanımı: §9.
 
 ## Ajanlar ve klasör sahipliği
-- **Ana oturum:** `extension/`, `docs/PLAN.md`, koordinasyon.
+- **Ana oturum:** `extension/`, `site/` (kelepeye.dormhi.com), `docs/PLAN.md`, koordinasyon.
 - **Karar Modeli Agent:** yalnızca `decision-engine/` — bkz. `docs/agents/decision-engine.md`.
 - **API Agent:** yalnızca `backend/` ve `ingestion/` — bkz. `docs/agents/api-agent.md`.
 - Bir ajan kendi klasörü dışındaki dosyaları değiştirmez; ihtiyaç varsa `docs/PLAN.md` içinde not bırakır.
