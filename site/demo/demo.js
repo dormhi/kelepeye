@@ -4,7 +4,7 @@
   var KE = window.KE, DATA = window.KELEPEYE_DEMO;
   var $ = function (id) { return document.getElementById(id); };
   var el = KE.el;
-  var current = 0, timer = null, useSystem = true;
+  var current = 0, timer = null, sel = null; // sel: seçili sistem {part, res} veya null (yalnızca ürün)
   var mobile = matchMedia("(max-width: 900px)");
 
   var CITY_DISTRICT = { "İstanbul": "Kadıköy", "Ankara": "Çankaya", "İzmir": "Bornova", "Bursa": "Nilüfer", "Eskişehir": "Tepebaşı" };
@@ -102,8 +102,7 @@
     left.append(el("div", "pn-l-title", s.listing.title), el("div", "pn-l-meta", "örnekpazar · " + KE.CATEGORY[s.listing.category] + " · " + s.listing.city));
     head.append(left, el("div", "pn-l-price", KE.tl(s.listing.price)));
     card.append(el("div", "pn-step", "İlan algılandı"), head);
-    var uc = s.listing.user_context;
-    if (uc && uc.current_cpu) card.append(systemRow(s));
+    if (s.systems) card.append(systemRow(s));
     var btn = el("button", "btn btn-primary pn-analyze", "Analiz et");
     btn.type = "button";
     btn.onclick = function () { runAnalysis(s); };
@@ -111,29 +110,58 @@
     body.append(card);
   }
 
-  // "Senin sistemin" satırı: anahtar kapalıyken ilan yalnızca ürün olarak değerlendirilir.
+  // "Senin sistemin": ekran kartı ilanında işlemci, işlemci ilanında ekran kartı seçilir.
+  // Her kombinasyonun sonucu karar motorundan önceden hesaplanmıştır (data.js -> systems).
+  var RES_LABEL = { "1080p": "1080p", "1440p": "1440p", "4k": "4K" };
   function systemRow(s) {
-    var uc = s.listing.user_context;
-    var box = el("div", "pn-system" + (useSystem ? "" : " off"));
-    var line = el("div");
-    line.append(document.createTextNode("Senin sistemin (demo ayarı): "));
-    line.append(el("b", null, uc.current_cpu + " · " + uc.target_resolution + " · " + (USE[uc.use_case] || uc.use_case)));
-    var lab = el("label", "pn-toggle");
-    var cb = el("input");
-    cb.type = "checkbox";
-    cb.checked = useSystem;
-    cb.onchange = function () {
-      useSystem = cb.checked;
-      box.className = "pn-system" + (useSystem ? "" : " off");
+    var sy = s.systems;
+    var box = el("div", "pn-system" + (sel ? "" : " off"));
+    var partLabel = sy.field === "current_cpu" ? "İşlemcin" : "Ekran kartın";
+    box.append(el("div", "pn-system-title", "Senin sistemin (isteğe bağlı)"));
+
+    var grid = el("div", "pn-system-grid");
+    var f1 = el("label", "pn-field");
+    f1.append(el("span", null, partLabel));
+    var part = el("select");
+    part.id = "sys-part";
+    var none = el("option", null, "Belirtme (yalnızca ürün)");
+    none.value = "";
+    part.append(none);
+    sy.options.forEach(function (o) { var op = el("option", null, o); op.value = o; part.append(op); });
+    part.value = sel ? sel.part : "";
+    f1.append(part);
+
+    var f2 = el("label", "pn-field");
+    f2.append(el("span", null, "Çözünürlük"));
+    var res = el("select");
+    res.id = "sys-res";
+    sy.resolutions.forEach(function (r) { var op = el("option", null, RES_LABEL[r] || r); op.value = r; res.append(op); });
+    res.value = sel ? sel.res : "1080p";
+    res.disabled = !sel;
+    f2.append(res);
+    grid.append(f1, f2);
+    box.append(grid);
+
+    box.append(el("div", "pn-system-note", sel
+      ? "Darboğaz bu sisteme göre hesaplanır. Gerçek eklentide sistemini Ayarlar'a kendin yazarsın; bilgisayarın taranmaz."
+      : "İlan yalnızca ürün olarak değerlendirilir; sistem bilgisi gönderilmez."));
+
+    function changed() {
+      sel = part.value ? { part: part.value, res: res.value } : null;
       if ($("panel").classList.contains("has-result")) runAnalysis(s); // sonuç açıksa yeniden "analiz et"
-    };
-    lab.append(cb, document.createTextNode(" Sistemime göre değerlendir"));
-    box.append(line, lab, el("div", "pn-system-note", "Kapatınca ilan yalnızca ürün olarak değerlendirilir; sistem bilgisi gönderilmez."));
+      else panelDetected(s);
+    }
+    part.onchange = changed;
+    res.onchange = changed;
     return box;
   }
 
+  // Seçili sisteme göre analiz: yalnızca ürün sonucu + o kombinasyonun farkı.
   function analysisFor(s) {
-    return !useSystem && s.analysis_product_only ? s.analysis_product_only : s.analysis;
+    var sy = s.systems;
+    if (!sy) return s.analysis;
+    if (!sel) return sy.product_only;
+    return Object.assign({}, sy.product_only, sy.variants[sel.part + "|" + sel.res] || {});
   }
 
   var STEPS = ["Ürün kataloğda eşleştiriliyor", "Sıfır fiyat ve emsaller hesaplanıyor", "İlandaki risk cümleleri aranıyor", "Karar ve teklif fiyatı hazırlanıyor"];
@@ -181,7 +209,7 @@
     body.replaceChildren();
     $("panel").classList.add("has-result");
 
-    if (s.listing.user_context && s.listing.user_context.current_cpu) {
+    if (s.systems) {
       var sc = el("div", "pn-card");
       sc.append(systemRow(s));
       body.append(sc);
@@ -255,7 +283,7 @@
 
   function load(i, fromUser) {
     current = i;
-    useSystem = true;
+    sel = DATA.scenarios[i].systems && DATA.scenarios[i].systems.default ? Object.assign({}, DATA.scenarios[i].systems.default) : null;
     clearInterval(timer);
     $("panel").classList.remove("has-result");
     renderChips();
