@@ -23,6 +23,8 @@
 6. **Marka:** Site adları ve logoları ortaklık izlenimi verecek şekilde kullanılmaz.
 7. **Geri adım hazırlığı:** Bir site itiraz ederse (ihtar, kullanım koşulu değişikliği) ilgili ayrıştırıcı hızla kapatılabilmeli; kaynak başına açma/kapama ayarı tutulur.
 
+> **Çekirdek (KelepEye Core):** tek yapay zekâ motoru; kararlar, mimari ve kilometre taşları [`CORE.md`](CORE.md)'de (2026-11-11, kullanıcı + Jev danışması).
+
 ## 1. Hedef
 
 Sahibinden, Letgo (sonra Dolap, Facebook Marketplace vb.) üzerinde **bilgisayar ve elektronik** ilanlarını

@@ -6,6 +6,8 @@ ROOT="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$ROOT"
 OUT="$(mktemp -d)"; IDX="$(mktemp)"; trap 'rm -rf "$OUT" "$IDX"' EXIT
 cp -R site/. "$OUT/"
+# Değişiklik günlüğü her yayında CHANGELOG.md'den yeniden üretilir (depo ile eşlenik)
+python3 site/tools/build_changelog.py --out "$OUT/changelog/index.html" >/dev/null
 rm -rf "$OUT/tools" "$OUT/README.md"
 touch "$OUT/.nojekyll"
 # Önbellek: HTML'deki yerel .js/.css bağlantılarına sürüm ekle; ziyaretçi eski ve yeni dosyaları karıştırmasın.

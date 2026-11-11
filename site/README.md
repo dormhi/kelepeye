@@ -23,6 +23,20 @@ KARAR_LLM=off python site/tools/build_demo_data.py
 
 CI, `data.js` dosyasının motorun güncel çıktısıyla aynı olduğunu kontrol eder.
 
+## Değişiklik günlüğü
+
+`/changelog/` sayfasının tek kaynağı depo kökündeki `CHANGELOG.md`. Sayfa her yayında yeniden üretilir; CI, depodaki sayfanın dosyayla aynı olduğunu denetler.
+
+```bash
+python3 site/tools/build_changelog.py
+```
+
+Günlüğe yazılmamış olabilecek commit'leri görmek için (CHANGELOG.md'nin son değiştiği commit'ten sonrakiler):
+
+```bash
+python3 site/tools/build_changelog.py --pending
+```
+
 ## Yerelde açma
 
 ```bash

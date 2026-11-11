@@ -13,3 +13,5 @@ jobs:
         env: { KARAR_LLM: "off" }
       - name: Demo sitesi verisi güncel mi
         run: python site/tools/build_demo_data.py && git diff --exit-code site/demo/data.js
+      - name: Değişiklik günlüğü sayfası CHANGELOG.md ile aynı mı
+        run: python site/tools/build_changelog.py && git diff --exit-code site/changelog/index.html

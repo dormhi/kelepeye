@@ -7,6 +7,7 @@ Ayrıntılı plan: `docs/PLAN.md`.
 
 ## Ajanlar ve klasör sahipliği
 - **Ana oturum:** `extension/`, `site/` (kelepeye.dormhi.com), `docs/PLAN.md`, koordinasyon.
+- **Core Agent:** yalnızca `core/` (tek yapay zekâ motoru; model çağrıları, akış, fiyat zekâsı) — bkz. `docs/CORE.md`.
 - **Karar Modeli Agent:** yalnızca `decision-engine/` — bkz. `docs/agents/decision-engine.md`.
 - **API Agent:** yalnızca `backend/` ve `ingestion/` — bkz. `docs/agents/api-agent.md`.
 - Bir ajan kendi klasörü dışındaki dosyaları değiştirmez; ihtiyaç varsa `docs/PLAN.md` içinde not bırakır.
