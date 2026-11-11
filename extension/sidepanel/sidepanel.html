@@ -13,7 +13,7 @@
   </header>
 
   <section id="view-empty" class="card muted">
-    <p>Sahibinden veya Letgo'da bir bilgisayar/elektronik ilanı aç. İlan algılanınca burada analiz görünecek.</p>
+    <p id="empty-text">Sahibinden veya Letgo'da bir bilgisayar/elektronik ilanı aç. İlan algılanınca burada analiz görünecek.</p>
     <button id="btn-demo" class="secondary">Örnek ilanlarla dene</button>
   </section>
 
@@ -95,6 +95,11 @@
     </label>
     <label>Mevcut işlemcin <input id="s-cpu" placeholder="ör. Ryzen 5 5600" /></label>
     <label>Mevcut ekran kartın <input id="s-gpu" placeholder="ör. RTX 3060" /></label>
+    <h3>Siteler</h3>
+    <label class="check"><input id="s-src-sahibinden" type="checkbox" /> sahibinden.com ilanlarında çalış</label>
+    <label class="check"><input id="s-src-letgo" type="checkbox" /> letgo ilanlarında çalış</label>
+    <p id="s-src-remote" class="muted small" hidden></p>
+    <h3>Analiz</h3>
     <label class="check"><input id="s-auto" type="checkbox" /> İlan açılınca otomatik analiz et</label>
     <label class="check"><input id="s-share" type="checkbox" /> İlan fiyatını anonim olarak emsal havuzuna ekle (kişisel veri gönderilmez)</label>
     <div class="row">

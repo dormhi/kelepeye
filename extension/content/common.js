@@ -68,6 +68,14 @@
     NS.lastListing = listing;
   };
 
+  // Kaynak kapalıysa (kullanıcı ayarı veya uzaktan kapatma) sayfa hiç ayrıştırılmaz.
+  NS.run = (source, parse) => {
+    if (typeof chrome === "undefined" || !chrome.runtime || !chrome.runtime.id) return;
+    chrome.runtime.sendMessage({ type: "source-enabled", source })
+      .then((ok) => { if (ok) NS.send(parse()); })
+      .catch(() => {});
+  };
+
   NS.jsonLdProduct = () => {
     for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
       try {

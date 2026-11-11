@@ -58,5 +58,5 @@
 
   NS.parsers = NS.parsers || {};
   NS.parsers.sahibinden = parse;
-  NS.send(parse());
+  NS.run("sahibinden", parse);
 })();

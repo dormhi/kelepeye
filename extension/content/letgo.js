@@ -56,7 +56,7 @@
     if (location.href === lastUrl) return;
     lastUrl = location.href;
     // SPA içerik yüklemesi için kısa bekleme
-    setTimeout(() => NS.send(parse()), 1200);
+    setTimeout(() => NS.run("letgo", parse), 1200);
   };
   tick();
   new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });

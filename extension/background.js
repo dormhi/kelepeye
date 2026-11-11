@@ -5,12 +5,48 @@ const DEFAULTS = {
   apiKey: "",
   sharePrice: false,
   autoAnalyze: true,
+  sources: { sahibinden: true, letgo: true }, // kullanıcı bu sitelerde KelepEye'ı kapatabilir
   userContext: { use_case: "gaming", target_resolution: "1080p", current_cpu: "", current_gpu: "" },
 };
 
 export async function getSettings() {
   const s = await chrome.storage.sync.get("settings");
-  return { ...DEFAULTS, ...(s.settings || {}), userContext: { ...DEFAULTS.userContext, ...((s.settings || {}).userContext || {}) } };
+  const cur = s.settings || {};
+  return { ...DEFAULTS, ...cur, userContext: { ...DEFAULTS.userContext, ...(cur.userContext || {}) },
+    sources: { ...DEFAULTS.sources, ...(cur.sources || {}) } };
+}
+
+// ---- Kaynak kapatma (PLAN §0 kural 7)
+// Backend GET /v1/sources -> {"disabled": ["letgo", ...]} ile bir site uzaktan kapatılabilir.
+// Uç nokta yoksa veya ulaşılamazsa son bilinen liste kullanılır (ilk kurulumda boş).
+const REMOTE_TTL_MS = 6 * 60 * 60 * 1000;
+
+export async function remoteDisabled(force = false) {
+  const { remoteSources } = await chrome.storage.local.get("remoteSources");
+  if (!force && remoteSources && Date.now() - remoteSources.at < REMOTE_TTL_MS) return remoteSources.disabled;
+  const settings = await getSettings();
+  try {
+    const res = await fetch(settings.backendUrl.replace(/\/$/, "") + "/v1/sources", {
+      headers: settings.apiKey ? { "X-API-Key": settings.apiKey } : {},
+    });
+    if (res.ok) {
+      const body = await res.json();
+      const disabled = Array.isArray(body.disabled) ? body.disabled.filter((x) => typeof x === "string") : [];
+      await chrome.storage.local.set({ remoteSources: { disabled, at: Date.now() } });
+      return disabled;
+    }
+    if (res.status === 404) { // uç nokta henüz yok: hiçbir kaynak uzaktan kapalı değil
+      await chrome.storage.local.set({ remoteSources: { disabled: [], at: Date.now() } });
+      return [];
+    }
+  } catch (_) { /* ağ hatası: son bilinen liste */ }
+  return remoteSources ? remoteSources.disabled : [];
+}
+
+export async function sourceEnabled(source) {
+  const settings = await getSettings();
+  if (settings.sources[source] === false) return false;
+  return !(await remoteDisabled()).includes(source);
 }
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -22,7 +58,13 @@ const key = (tabId) => `tab:${tabId}`;
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
-    if (msg.type === "listing" && sender.tab) {
+    if (msg.type === "source-enabled") {
+      sendResponse(await sourceEnabled(msg.source));
+    } else if (msg.type === "get-source-status") {
+      const [settings, disabled] = await Promise.all([getSettings(), remoteDisabled(!!msg.refresh)]);
+      sendResponse({ user: settings.sources, remoteDisabled: disabled });
+    } else if (msg.type === "listing" && sender.tab) {
+      if (!(await sourceEnabled(msg.listing && msg.listing.source))) return sendResponse({ ok: false, disabled: true });
       await chrome.storage.session.set({ [key(sender.tab.id)]: { listing: msg.listing, analysis: null, at: Date.now() } });
       chrome.action.setBadgeText({ tabId: sender.tab.id, text: "•" });
       chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: "#34d399" });
@@ -55,6 +97,7 @@ function cleanUserContext(uc) {
 async function analyze(tabId, force) {
   const st = (await chrome.storage.session.get(key(tabId)))[key(tabId)];
   if (!st || !st.listing) return { error: "Bu sekmede analiz edilecek ilan bulunamadı." };
+  if (!st.demo && !(await sourceEnabled(st.listing.source))) return { error: "KelepEye bu sitede kapalı (Ayarlar → Siteler)." };
   if (st.analysis && !force) return { analysis: st.analysis };
 
   const settings = await getSettings();

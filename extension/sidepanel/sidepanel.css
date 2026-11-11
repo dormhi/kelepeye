@@ -70,6 +70,7 @@ label.check { display: flex; gap: 8px; align-items: flex-start; }
 footer { margin-top: 12px; }
 
 /* Demo modu */
+[hidden] { display: none !important; } /* sınıf display değerleri hidden özelliğini ezmesin */
 #view-empty button { margin-top: 8px; }
 .demo-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
 .demo-list button { width: 100%; text-align: left; display: block; }

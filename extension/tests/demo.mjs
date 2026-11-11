@@ -61,6 +61,7 @@ const panel = await ctx.newPage();
 await panel.setViewportSize({ width: 400, height: 1600 });
 await panel.goto(`chrome-extension://${extId}/sidepanel/sidepanel.html`);
 await panel.waitForSelector("#view-empty:not([hidden])");
+if (await panel.isVisible("#demo-banner")) fail("demo modu dışında DEMO etiketi görünüyor");
 
 for (let i = 0; i < demos.length; i++) {
   await panel.click(i === 0 ? "#btn-demo" : "#btn-demo-other");
@@ -73,7 +74,7 @@ for (let i = 0; i < demos.length; i++) {
   const title = await panel.$eval("#l-title", (e) => e.textContent);
   const verdict = await panel.$eval("#verdict .label", (e) => e.textContent);
   const findings = await panel.$$eval("#findings li .ft", (els) => els.map((e) => e.textContent));
-  const banner = await panel.$eval("#demo-banner", (e) => !e.hidden);
+  const banner = await panel.isVisible("#demo-banner");
   console.log(`${demos[i].demo_title}: ${verdict} | ${findings.join(" · ")}`);
   if (title !== demos[i].listing.title) fail(`${demos[i].demo_title}: başlık ${title}`);
   if (!banner) fail(`${demos[i].demo_title}: DEMO etiketi görünmüyor`);
@@ -90,7 +91,7 @@ if (!bn || bn.listing.user_context.current_cpu !== "Ryzen 5 2600") fail("darboğ
 
 await panel.click("#btn-demo-exit");
 await panel.waitForSelector("#view-empty:not([hidden])");
-if (await panel.$eval("#demo-banner", (e) => !e.hidden)) fail("demodan çıkınca DEMO etiketi hâlâ görünüyor");
+if (await panel.isVisible("#demo-banner")) fail("demodan çıkınca DEMO etiketi hâlâ görünüyor");
 
 await ctx.close();
 console.log(process.exitCode ? "DEMO E2E BAŞARISIZ" : "DEMO E2E OK");

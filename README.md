@@ -54,6 +54,12 @@ Demo testi (demo backend'i çalışırken):
 NODE_PATH=$(npm root -g) node extension/tests/demo.mjs
 ```
 
+Kaynak kapatma testi (backend gerekmez, 8787 portu boş olmalı):
+
+```bash
+NODE_PATH=$(npm root -g) node extension/tests/sources.mjs
+```
+
 ### Ortam değişkenleri
 
 | Değişken | Açıklama |

@@ -41,9 +41,9 @@ async function activeTabId() {
 async function refresh() {
   tabId = demoMode ? DEMO : await activeTabId();
   if (tabId === DEMO) demoMode = true;
-  if (tabId == null) return show("view-empty");
+  if (tabId == null) return showEmpty();
   const st = await send({ type: "get-state", tabId });
-  if (!st || !st.listing) return show("view-empty");
+  if (!st || !st.listing) return showEmpty();
   renderListing(st.listing);
   if (st.analysis) {
     renderResult(st.analysis);
@@ -53,6 +53,27 @@ async function refresh() {
   } else {
     show("view-listing");
   }
+}
+
+const EMPTY_TEXT = "Sahibinden veya Letgo'da bir bilgisayar/elektronik ilanı aç. İlan algılanınca burada analiz görünecek.";
+// Boş görünüm: açık sekme kapatılmış bir sitedeyse bunu söyler.
+async function showEmpty() {
+  let text = EMPTY_TEXT;
+  if (!demoMode && typeof tabId === "number") {
+    try {
+      const tab = await chrome.tabs.get(tabId);
+      const host = new URL(tab.url || "about:blank").hostname;
+      const source = /(^|\.)sahibinden\.com$/.test(host) ? "sahibinden" : /(^|\.)letgo\.com$/.test(host) ? "letgo" : null;
+      if (source && !(await send({ type: "source-enabled", source }))) {
+        const st = await send({ type: "get-source-status" });
+        text = st && st.user && st.user[source] === false
+          ? `KelepEye bu sitede kapalı. Açmak için ⚙ Ayarlar → Siteler.`
+          : `KelepEye bu sitede şu an geçici olarak kapalı.`;
+      }
+    } catch (_) { /* sekme kapanmış olabilir */ }
+  }
+  $("empty-text").textContent = text;
+  show("view-empty");
 }
 
 function renderListing(l) {
@@ -218,7 +239,19 @@ function fillSettings() {
   $("s-cpu").value = settings.userContext.current_cpu || "";
   $("s-gpu").value = settings.userContext.current_gpu || "";
   $("s-auto").checked = !!settings.autoAnalyze;
+  $("s-src-sahibinden").checked = settings.sources.sahibinden !== false;
+  $("s-src-letgo").checked = settings.sources.letgo !== false;
+  showRemoteSources(false);
   $("s-share").checked = !!settings.sharePrice;
+}
+
+const SOURCE_NAME = { sahibinden: "sahibinden.com", letgo: "letgo" };
+async function showRemoteSources(refresh) {
+  const st = await send({ type: "get-source-status", refresh });
+  const off = (st && st.remoteDisabled) || [];
+  const p = $("s-src-remote");
+  p.hidden = !off.length;
+  p.textContent = off.length ? `KelepEye şu an ${off.map((s) => SOURCE_NAME[s] || s).join(", ")} için geçici olarak kapalı.` : "";
 }
 
 async function saveSettings() {
@@ -237,6 +270,7 @@ async function saveSettings() {
     apiKey: $("s-apikey").value.trim(),
     autoAnalyze: $("s-auto").checked,
     sharePrice: $("s-share").checked,
+    sources: { sahibinden: $("s-src-sahibinden").checked, letgo: $("s-src-letgo").checked },
     userContext: {
       use_case: $("s-usecase").value,
       target_resolution: $("s-res").value,
@@ -245,7 +279,8 @@ async function saveSettings() {
     },
   };
   await chrome.storage.sync.set({ settings });
-  $("s-status").textContent = "Kaydedildi.";
+  await showRemoteSources(true); // backend adresi değişmiş olabilir
+  $("s-status").textContent = "Kaydedildi. Site ayarları açık sekmeler yenilenince uygulanır.";
 }
 
 $("btn-settings").onclick = () => { fillSettings(); show("view-settings"); };

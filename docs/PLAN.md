@@ -114,7 +114,8 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 **Sayfa okuma sınırlarına uyum (§0, 2026-11-11 denetimi):** Kural 1, 2, 5, 6 kodda karşılanıyor (eklenti yalnızca kendi backend'ine istek atıyor; satıcı alanları okunmuyor, açıklamadaki telefon/e-posta maskeleniyor; backend ilan sitelerine istek atmıyor). Eksikler:
 - [ ] *API Agent — kural 3:* `analyses` tablosu hiç temizlenmiyor; analiz yükü ilandan birebir alıntılar içerdiği için `ANALYSIS_CACHE_HOURS` dolan kayıtlar silinmeli (uygulama açılışında ve periyodik).
 - [ ] *API Agent — kural 4:* `price_observations` için saklama süresi yok; emsal penceresinin (`COMPARABLES_WINDOW_DAYS`) belirgin ötesindeki kayıtlar silinmeli (öneri: 180 gün).
-- [ ] *Ana oturum — kural 7:* Kaynak başına kapatma: eklenti ayarlarında sahibinden/letgo için açma/kapama ve backend'den uzaktan kapatma bayrağı (backend tarafı API Agent ile).
+- [x] *Ana oturum — kural 7:* Kaynak başına kapatma eklentide hazır (2026-11-11): Ayarlar → Siteler'de sahibinden/letgo açma/kapama; kapalı sitede sayfa hiç ayrıştırılmaz, analiz reddedilir, panel durumu söyler. Test: `extension/tests/sources.mjs`.
+- [ ] *API Agent — kural 7:* Uzaktan kapatma uç noktası `GET /v1/sources` → `{"disabled": ["letgo"]}` (eklentinin API anahtarıyla, önbelleklenebilir). Liste ortam değişkeninden okunabilir (ör. `DISABLED_SOURCES=letgo`). Eklenti yanıtı 6 saat önbellekler; uç nokta yokken (404) hiçbir kaynak kapalı sayılmaz.
 
 **Ajanlara notlar (2026-11-10):**
 - *Karar Modeli Agent:* `overclock` kuralı olumsuzlamayı yakalamıyor. "overclock yapılmadı" ifadesi "Hız aşırtma ile kullanılmış" bulgusu üretiyor. Diğer kurallardaki gibi bir `unless` deseni gerekiyor.
