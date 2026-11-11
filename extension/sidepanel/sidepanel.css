@@ -80,3 +80,12 @@ footer { margin-top: 12px; }
   background: var(--info-bg); border: 1px dashed var(--accent); border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
 .demo-actions { display: flex; gap: 4px; }
 button.link { border: none; background: none; color: var(--accent); padding: 2px 4px; text-decoration: underline; }
+
+/* Senin sistemin satırı */
+.hint { margin: -2px 0 8px; }
+.sys-row { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--info-bg); font-size: 12px; }
+.sys-row .sys-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.sys-row .sys-text b { font-weight: 600; }
+.sys-row label.check { margin: 6px 0 0; font-size: 12px; }
+.sys-row button.link { font-size: 12px; white-space: nowrap; }
+.sys-row.off { background: var(--bg); border: 1px dashed var(--line); }

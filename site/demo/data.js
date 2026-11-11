@@ -298,6 +298,71 @@ window.KELEPEYE_DEMO = {
      "engine_version": "0.1.0",
      "narrator": "template"
     }
+   },
+   "analysis_product_only": {
+    "product": {
+     "canonical_id": "gpu/nvidia/rtx-4080-super",
+     "display_name": "GeForce RTX 4080 Super",
+     "match_confidence": 0.89
+    },
+    "verdict": "buy",
+    "confidence": 0.67,
+    "pricing": {
+     "listed_price": 38000.0,
+     "new_market_price": 52000.0,
+     "used_comparables": {
+      "count": 0
+     },
+     "fair_price": 40600.0,
+     "offer_price": 35000.0,
+     "walk_away_price": 42600.0,
+     "basis": "güncel sıfır fiyat (örnek veri) üzerinden 1 yıllık kullanım amortismanı"
+    },
+    "findings": [
+     {
+      "kind": "positive",
+      "severity": "medium",
+      "title": "Garanti devam ediyor",
+      "quote": "Faturalı ve kutulu, garantisi devam ediyor.",
+      "explanation": "Garanti süresi değer artırır; garanti belgesi/fatura ve seri numarası üzerinden sorgulanmalı.",
+      "price_impact": 0.0,
+      "evidence": [],
+      "rule_id": "warranty_active"
+     },
+     {
+      "kind": "positive",
+      "severity": "medium",
+      "title": "Fiyat piyasanın altında",
+      "explanation": "İlan fiyatı adil değerin %94'i seviyesinde.",
+      "evidence": [],
+      "rule_id": "price_good"
+     },
+     {
+      "kind": "technical",
+      "severity": "low",
+      "title": "Güçlü PSU gerekir",
+      "explanation": "GeForce RTX 4080 Super ~320W çekiyor; en az 650W kaliteli (80+ Gold) bir güç kaynağı önerilir.",
+      "evidence": [],
+      "rule_id": "psu_requirement"
+     }
+    ],
+    "questions_for_seller": [
+     "Kartın faturası ve ilk alım tarihi nedir? İlk sahibi misiniz?",
+     "Mining'de veya 7/24 render/AI işinde kullanıldı mı?",
+     "Hiç tamir gördü mü, fan veya termal pad değişti mi?",
+     "Oyun altında sıcaklık (GPU + hotspot + bellek) değerlerini gösteren bir ekran görüntüsü atabilir misiniz?"
+    ],
+    "inspection_checklist": [
+     "Kartı kendi gözünle bir sistemde 15-20 dk stres testinde (ör. FurMark/3DMark) çalıştır; artifact ve sıcaklığı izle.",
+     "GPU-Z ile model, BIOS sürümü ve bellek tipini doğrula.",
+     "Güç konnektörlerinde erime/kararma, PCB'de bükülme ve vida izlerine bak.",
+     "Fanları tek tek dinle; rulman sesi veya tıkırtı olmamalı."
+    ],
+    "summary": "Karar: AL — GeForce RTX 4080 Super. İlan fiyatı 38.000 TL, bence olması gereken fiyat 40.600 TL (güncel sıfır fiyat (örnek veri) üzerinden 1 yıllık kullanım amortismanı). Fiyat makul. Yine de 35.000 TL teklif ederek başla; satıcı direnirse ilan fiyatından alınabilir. Olumlu: garanti devam ediyor, fiyat piyasanın altında.",
+    "meta": {
+     "engine_version": "0.1.0",
+     "narrator": "template"
+    }
    }
   },
   {

@@ -45,6 +45,7 @@ async function refresh() {
   const st = await send({ type: "get-state", tabId });
   if (!st || !st.listing) return showEmpty();
   renderListing(st.listing);
+  renderSystemRow(st);
   if (st.analysis) {
     renderResult(st.analysis);
     show("view-listing", "view-result");
@@ -74,6 +75,49 @@ async function showEmpty() {
   }
   $("empty-text").textContent = text;
   show("view-empty");
+}
+
+// ---- "Senin sistemin" satırı: darboğaz değerlendirmesinin neye göre yapıldığını gösterir.
+const USE = { gaming: "oyun", rendering: "render", ml: "yapay zekâ", office: "ofis" };
+function renderSystemRow(st) {
+  const row = $("sys-row");
+  const l = st.listing;
+  const uc = (st.demo ? l.user_context : settings.userContext) || {};
+  // İlanla ilgili parça: ekran kartı ilanında işlemcin, işlemci ilanında ekran kartın
+  const part = l.category === "gpu" ? ["işlemcin", uc.current_cpu] : l.category === "cpu" ? ["ekran kartın", uc.current_gpu] : null;
+  if (!part) { row.hidden = true; return; } // laptop/masaüstü kendi parçalarıyla, telefon darboğazsız
+  row.hidden = false;
+  row.replaceChildren();
+  if (!part[1]) {
+    row.className = "sys-row off";
+    const line = el("div", "sys-line");
+    line.append(el("span", "sys-text", `Yalnızca ürün olarak değerlendiriliyor. Darboğaz için mevcut ${part[0]} gerekli.`));
+    const b = el("button", "link", "Sistemimi gir");
+    b.onclick = () => { fillSettings(); show("view-settings"); $(l.category === "gpu" ? "s-cpu" : "s-gpu").focus(); };
+    line.append(b);
+    row.append(line);
+    return;
+  }
+  const on = st.useSystem !== false;
+  row.className = "sys-row" + (on ? "" : " off");
+  const text = el("span", "sys-text");
+  text.append(document.createTextNode(st.demo ? "Senin sistemin (demo ayarı): " : "Senin sistemin: "));
+  text.append(el("b", null, [part[1], uc.target_resolution && uc.target_resolution !== "unknown" ? uc.target_resolution : null, USE[uc.use_case]].filter(Boolean).join(" · ")));
+  const line = el("div", "sys-line");
+  line.append(text);
+  const lab = el("label", "check");
+  const cb = el("input");
+  cb.type = "checkbox";
+  cb.id = "sys-toggle";
+  cb.checked = on;
+  cb.onchange = async () => {
+    await send({ type: "set-use-system", tabId, value: cb.checked });
+    const st2 = await send({ type: "get-state", tabId });
+    renderSystemRow(st2);
+    runAnalyze(false);
+  };
+  lab.append(cb, document.createTextNode(" Sistemime göre değerlendir (kapalıysa yalnızca ürün)"));
+  row.append(line, lab);
 }
 
 function renderListing(l) {
@@ -222,6 +266,7 @@ async function startDemo(i) {
   demoMode = true;
   tabId = DEMO;
   renderListing(items[i].listing);
+  renderSystemRow({ listing: items[i].listing, demo: true });
   runAnalyze(false);
 }
 

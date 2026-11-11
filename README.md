@@ -54,6 +54,12 @@ Demo testi (demo backend'i çalışırken):
 NODE_PATH=$(npm root -g) node extension/tests/demo.mjs
 ```
 
+Sistem testi (backend çalışırken; aynı ilanı sistemle ve yalnızca ürün olarak değerlendirir):
+
+```bash
+NODE_PATH=$(npm root -g) node extension/tests/system.mjs
+```
+
 Kaynak kapatma testi (backend gerekmez, 8787 portu boş olmalı):
 
 ```bash
@@ -71,6 +77,8 @@ NODE_PATH=$(npm root -g) node extension/tests/sources.mjs
 | `ADMIN_KEY` | `/v1/admin/*` uç noktaları |
 | `GOOGLE_PLACES_API_KEY` | Mağaza satıcıları için Google puan/yorumları |
 | `DB_PATH` | SQLite dosyası (varsayılan `data/app.db`) |
+
+> Anlatım katmanı sağlayıcıdan bağımsız hale getirilecek (DeepSeek / GLM gibi OpenAI uyumlu uç noktalar, varsayılan şablon); bkz. `docs/PLAN.md`. Model anahtarları yalnızca sunucuda tutulur, eklentiye hiçbir zaman girmez.
 
 ### Veri besleme
 

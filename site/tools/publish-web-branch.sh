@@ -8,6 +8,9 @@ OUT="$(mktemp -d)"; IDX="$(mktemp)"; trap 'rm -rf "$OUT" "$IDX"' EXIT
 cp -R site/. "$OUT/"
 rm -rf "$OUT/tools" "$OUT/README.md"
 touch "$OUT/.nojekyll"
+# Önbellek: HTML'deki yerel .js/.css bağlantılarına sürüm ekle; ziyaretçi eski ve yeni dosyaları karıştırmasın.
+VER="$(git rev-parse --short HEAD)"
+find "$OUT" -name '*.html' -print0 | xargs -0 perl -pi -e 's{((?:src|href)=")([^":?#]+\.(?:js|css))"}{$1$2?v='"$VER"'"}g'
 rm -f "$IDX"
 GIT_INDEX_FILE="$IDX" git --work-tree="$OUT" add -A
 TREE="$(GIT_INDEX_FILE="$IDX" git write-tree)"

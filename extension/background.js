@@ -79,6 +79,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // Demo modu: kurgusal ilan sabit "demo" anahtarında tutulur; gerçek sekmelerle karışmaz.
       await chrome.storage.session.set({ [key(DEMO)]: { listing: msg.listing, analysis: null, demo: true, at: Date.now() } });
       sendResponse({ ok: true });
+    } else if (msg.type === "set-use-system") {
+      // Bu sekmedeki ilan: kullanıcının sistemine göre mi, yalnızca ürün olarak mı değerlendirilsin
+      const k = key(msg.tabId);
+      const st = (await chrome.storage.session.get(k))[k];
+      if (st) await chrome.storage.session.set({ [k]: { ...st, useSystem: !!msg.value, analysis: null } });
+      sendResponse({ ok: !!st });
     } else if (msg.type === "get-settings") {
       sendResponse(await getSettings());
     }
@@ -101,8 +107,10 @@ async function analyze(tabId, force) {
   if (st.analysis && !force) return { analysis: st.analysis };
 
   const settings = await getSettings();
-  // Demo ilanı kendi kullanıcı bağlamını taşıyabilir (ör. darboğaz senaryosu); yoksa ayarlardaki sistem kullanılır.
-  const listing = { ...st.listing, user_context: (st.demo && st.listing.user_context) || cleanUserContext(settings.userContext) };
+  // Kullanıcı bağlamı: demo ilanı kendi bağlamını taşıyabilir; değilse ayarlardaki sistem.
+  // "Yalnızca ürün" seçildiyse (useSystem === false) hiçbir kullanıcı bilgisi gönderilmez.
+  const ctx = st.demo ? st.listing.user_context : cleanUserContext(settings.userContext);
+  const listing = { ...st.listing, user_context: st.useSystem === false ? undefined : ctx };
   if (!listing.user_context) delete listing.user_context;
   try {
     const res = await fetch(settings.backendUrl.replace(/\/$/, "") + "/v1/analyze", {

@@ -123,6 +123,17 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - *Karar Modeli Agent:* Yaş garanti süresinden çıkarıldığında amortisman metni yuvarlanmıyor: "Garantisi 14 ay daha devam ediyor" → "1.16667 yıllık kullanım amortismanı" (`pricing.basis` ve özet). Yıl/ay olarak yuvarlanmalı.
 - *API Agent:* `backend/tests/test_api.py::test_response_matches_shared_schema` `jsonschema` kullanıyor ama paket `backend/pyproject.toml` bağımlılıklarında yok. Temiz kurulumda (CI dahil) test `ModuleNotFoundError` ile düşüyor.
 
+**Darboğaz ve kullanıcı sistemi (2026-11-11):** Darboğaz için kullanıcının sistemi yalnızca kendi girdiği ayarlardan gelir (işlemci, ekran kartı, çözünürlük, kullanım); eklenti bilgisayarı taramaz. Panelde "Senin sistemin" satırı: ekran kartı ilanında işlemci, işlemci ilanında ekran kartı gösterilir; "Sistemime göre değerlendir" kapatılınca ilan yalnızca ürün olarak değerlendirilir ve hiçbir kullanıcı bilgisi gönderilmez. Sistem girilmemişse satır bunu söyler ve ayarlara götürür. Laptop/masaüstü ilanları kendi içindeki parçalarla değerlendirilir. Site demosunda aynı anahtar var (senaryo 3: sistemle PAZARLIK YAP, yalnızca ürün AL). Test: `extension/tests/system.mjs`.
+
+**Anlatım katmanı kararı (2026-11-11):** Claude modelleri bu iş için gereğinden güçlü ve pahalı. Anlatım katmanı yalnızca hazır sonucu Türkçe özete çeviriyor ve denetleniyor; DeepSeek / GLM "flash" sınıfı modeller yeterli. Model anahtarı her zaman sunucuda kalır; eklenti sağlayıcıyı bilmez.
+- [ ] *Karar Modeli Agent — sağlayıcıdan bağımsız anlatım:* `narrative.py` yalnızca Anthropic'e bağlı. Sağlayıcı ortam değişkeniyle seçilmeli:
+  - `KARAR_NARRATOR=template|openai_compat|anthropic` — **varsayılan `template`** (LLM yok, maliyet ve veri aktarımı sıfır).
+  - `openai_compat` için `KARAR_LLM_BASE_URL`, `KARAR_LLM_API_KEY`, `KARAR_MODEL` (DeepSeek, GLM veya kendi sunucumuzdaki açık model; OpenAI uyumlu `chat/completions`, JSON modu).
+  - Mevcut denetim aynen korunur: şemaya uymayan yanıt, ilanda geçmeyen alıntı, kaynaksız forum iddiası veya motorun üretmediği TL tutarı → şablon özete düşülür. `meta.narrator` hangi yolun kullanıldığını yazar.
+  - Testler ağsız: sahte sağlayıcı yanıtlarıyla (geçerli, şemadışı, uydurma sayı, zaman aşımı).
+- [ ] *Değerlendirme:* 100 ilanlık set kurulunca şablon, DeepSeek flash ve GLM flash aynı ilanlarda karşılaştırılır: şemaya uyma oranı, denetimden geçme oranı, Türkçe kalitesi (elle puan), gecikme ve ilan başı maliyet. Fark küçükse şablonla devam.
+- [ ] *KVKK:* Seçilen sağlayıcının veri işleme yeri ve politikası ekip hukuk desteğiyle gözden geçirilir; gizlilik metninde sağlayıcı adı geçer. Giden veri: satıcı bilgisinden arındırılmış ilan metni ve kullanıcının isteğe bağlı sistem bilgisi. Varsa ücretli API katmanı tercih edilir.
+
 ### Faz 2 — Forum bilgisi + işlemci/laptop (4 hafta)
 - [ ] İzni gelen forumların `start_urls` / döküm verisi ile doldurulması (altyapı hazır)
 - [ ] BM25'e ek olarak embedding tabanlı arama (pgvector) — Postgres geçişiyle

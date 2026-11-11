@@ -4,7 +4,7 @@
   var KE = window.KE, DATA = window.KELEPEYE_DEMO;
   var $ = function (id) { return document.getElementById(id); };
   var el = KE.el;
-  var current = 0, timer = null;
+  var current = 0, timer = null, useSystem = true;
   var mobile = matchMedia("(max-width: 900px)");
 
   var CITY_DISTRICT = { "İstanbul": "Kadıköy", "Ankara": "Çankaya", "İzmir": "Bornova", "Bursa": "Nilüfer", "Eskişehir": "Tepebaşı" };
@@ -103,14 +103,37 @@
     head.append(left, el("div", "pn-l-price", KE.tl(s.listing.price)));
     card.append(el("div", "pn-step", "İlan algılandı"), head);
     var uc = s.listing.user_context;
-    if (uc && uc.current_cpu) {
-      card.append(el("div", "pn-system", "Senin sistemin (demo ayarı): " + uc.current_cpu + " · " + uc.target_resolution + " · " + (USE[uc.use_case] || uc.use_case)));
-    }
+    if (uc && uc.current_cpu) card.append(systemRow(s));
     var btn = el("button", "btn btn-primary pn-analyze", "Analiz et");
     btn.type = "button";
     btn.onclick = function () { runAnalysis(s); };
     card.append(btn, el("p", "pn-hint", "Gerçek eklentide bu adım istersen otomatik çalışır."));
     body.append(card);
+  }
+
+  // "Senin sistemin" satırı: anahtar kapalıyken ilan yalnızca ürün olarak değerlendirilir.
+  function systemRow(s) {
+    var uc = s.listing.user_context;
+    var box = el("div", "pn-system" + (useSystem ? "" : " off"));
+    var line = el("div");
+    line.append(document.createTextNode("Senin sistemin (demo ayarı): "));
+    line.append(el("b", null, uc.current_cpu + " · " + uc.target_resolution + " · " + (USE[uc.use_case] || uc.use_case)));
+    var lab = el("label", "pn-toggle");
+    var cb = el("input");
+    cb.type = "checkbox";
+    cb.checked = useSystem;
+    cb.onchange = function () {
+      useSystem = cb.checked;
+      box.className = "pn-system" + (useSystem ? "" : " off");
+      if ($("panel").classList.contains("has-result")) runAnalysis(s); // sonuç açıksa yeniden "analiz et"
+    };
+    lab.append(cb, document.createTextNode(" Sistemime göre değerlendir"));
+    box.append(line, lab, el("div", "pn-system-note", "Kapatınca ilan yalnızca ürün olarak değerlendirilir; sistem bilgisi gönderilmez."));
+    return box;
+  }
+
+  function analysisFor(s) {
+    return !useSystem && s.analysis_product_only ? s.analysis_product_only : s.analysis;
   }
 
   var STEPS = ["Ürün kataloğda eşleştiriliyor", "Sıfır fiyat ve emsaller hesaplanıyor", "İlandaki risk cümleleri aranıyor", "Karar ve teklif fiyatı hazırlanıyor"];
@@ -154,10 +177,15 @@
   }
 
   function renderResult(s) {
-    var a = s.analysis, p = a.pricing, body = $("panel-body");
+    var a = analysisFor(s), p = a.pricing, body = $("panel-body");
     body.replaceChildren();
     $("panel").classList.add("has-result");
 
+    if (s.listing.user_context && s.listing.user_context.current_cpu) {
+      var sc = el("div", "pn-card");
+      sc.append(systemRow(s));
+      body.append(sc);
+    }
     var top = el("div", "pn-card");
     top.append(KE.verdict(a), el("p", "pn-verdict-sub", KE.VERDICT[a.verdict][1]));
     body.append(top);
@@ -227,6 +255,7 @@
 
   function load(i, fromUser) {
     current = i;
+    useSystem = true;
     clearInterval(timer);
     $("panel").classList.remove("has-result");
     renderChips();

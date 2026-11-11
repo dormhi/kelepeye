@@ -84,7 +84,12 @@ mark.flash { animation: flash 1.4s ease 2; }
 .pn-l-title { font-weight: 700; font-size: 15px; }
 .pn-l-meta { font-size: 12px; color: var(--muted); }
 .pn-l-price { font-weight: 800; white-space: nowrap; }
-.pn-system { margin-top: 10px; font-size: 12px; padding: 6px 10px; border-radius: 8px; background: var(--tech-bg); color: var(--tech); }
+.pn-system { margin-top: 10px; font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--tech-bg); color: var(--tech); }
+.pn-card > .pn-system:first-child { margin-top: 0; }
+.pn-system.off { background: var(--surface-2); color: var(--muted); }
+.pn-toggle { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; cursor: pointer; }
+.pn-toggle input { width: 16px; height: 16px; accent-color: var(--green); }
+.pn-system-note { margin-top: 2px; font-size: 11px; opacity: .85; }
 .pn-analyze { width: 100%; margin-top: 12px; border-radius: 10px; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(18, 183, 106, .45); } 50% { box-shadow: 0 0 0 7px rgba(18, 183, 106, 0); } }
 .pn-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); text-align: center; }

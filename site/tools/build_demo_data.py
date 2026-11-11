@@ -22,6 +22,14 @@ DEMO = ROOT / "extension" / "demo"
 OUT = ROOT / "site" / "demo" / "data.js"
 
 
+def _run(listing: Listing, ctx: AnalysisContext) -> dict:
+    a = json.loads(analyze(listing, ctx).model_dump_json(exclude_none=True))
+    # Zaman damgası çıkarılır: aynı girdi her zaman aynı dosyayı üretsin (CI karşılaştırması).
+    a.get("meta", {}).pop("generated_at", None)
+    a.pop("generated_at", None)
+    return a
+
+
 def build() -> dict:
     listings = json.loads((DEMO / "listings.json").read_text(encoding="utf-8"))["listings"]
     market = json.loads((DEMO / "market-prices.json").read_text(encoding="utf-8"))
@@ -33,15 +41,15 @@ def build() -> dict:
         pid = match.product.id if match else None
         ctx = AnalysisContext(product_id=pid, product_confidence=match.confidence if match else None,
                               new_market_price=prices.get(pid), new_market_source=market["source"] if pid in prices else None)
-        analysis = json.loads(analyze(listing, ctx).model_dump_json(exclude_none=True))
-        # Zaman damgası çıkarılır: aynı girdi her zaman aynı dosyayı üretsin (CI karşılaştırması).
-        analysis.get("meta", {}).pop("generated_at", None)
-        analysis.pop("generated_at", None)
+        analysis = _run(listing, ctx)
+        # Kullanıcı sistemi olan senaryoda "yalnızca ürün" sonucu da üretilir (demoda anahtarla karşılaştırma)
+        product_only = _run(listing.model_copy(update={"user_context": None}), ctx) if listing.user_context else None
         scenarios.append({
             "title": item["demo_title"],
             "hint": item["demo_hint"],
             "listing": listing.model_dump(exclude_none=True),
             "analysis": analysis,
+            **({"analysis_product_only": product_only} if product_only else {}),
         })
     return {"engine_version": __version__, "scenarios": scenarios}
 
