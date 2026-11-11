@@ -1,18 +1,27 @@
 # KelepEye — Proje Planı
 
 > Ürün adı: **KelepEye** ("kelep-ay" diye okunur; kelepir + eye) · kelepeye.com · Slogan: *Kelepir mi, kazık mı? KelepEye'a sor.*
-> Durum: Faz 1 MVP kodu tamam (yerel test edildi) · Son güncelleme: 2026-11-02
+> Durum: Faz 1 MVP kodu tamam (yerel test edildi), demo ve site yayında · Son güncelleme: 2026-11-11
 
 ## 0. Proje bağlamı ve erişim stratejisi
 
-- **Statü:** complaintr.com ekibi bünyesinde, ekip liderinin mentorluğu ve yapay zeka API desteğiyle yürütülen bir girişim. Bireysel hobi projesi değil; kurumsal başvurularla ilerleyen ticari bir ürün.
+- **Statü:** complaintr.com ekibi bünyesinde, ekip liderinin mentorluğu ve yapay zeka API desteğiyle yürütülen bir girişim. Bireysel hobi projesi değil; ticari bir ürün.
 - **Model:** Açık kaynak ve kullanıcıya ücretsiz sunulması planlanıyor.
-- **Veri erişimi tamamen resmi yollardan:**
-  - **Sahibinden:** Kurumsal API başvurusu. Sahibinden daha önce araç ilanlarını yapay zekayla değerlendiren bir ürüne onay verip API sağladı; emsal fiyat ve ilan verisinin ana kaynağı bu API olacak.
-  - **Letgo:** Resmi başvuru gönderilecek; API politikası henüz bilinmiyor.
-  - **Forumlar:** Yusuf İpek (mentor) kendi forumundan erişim talep edilebileceğini söyledi; forum sahipleri önce **somut bir ürün** görmek istiyor. Diğer forumlara da kurumsal başvuru yapılacak.
-  - **Fiyat karşılaştırma ve Google:** Kurumsal API başvurusu ile.
-- **Sonuç:** Her veri kaynağı bir "resmi API adaptörü" olarak eklenir. Eklentinin açık sayfayı okuması kullanıcı tarafında, API gelene kadar geçerli bir yol olarak kalır.
+- **Veri erişimi (karar: 2026-11-11, mentor görüşüyle):**
+  - **İlan siteleri (sahibinden, letgo vb.): kullanıcı tarafında sayfa okuma.** Büyük ilan siteleri üçüncü taraflara ilan okuma API'si vermiyor; benzer eklentiler de bu yolla çalışıyor. Eklenti yalnızca kullanıcının kendi açtığı ilan sayfasını, kendi tarayıcısında okur. Bu yöntem hukuken gri bölgede ama savunulabilir; aşağıdaki sınırlar bu yüzden kural niteliğindedir.
+  - **Forumlar: yalnızca izinle.** Forum içeriğini sunucuda toplayıp dizinlemek veri tabanı hakkı (FSEK m.80) kapsamına girer. İzin kapısı (`ingestion/permissions/<kaynak>.md`) değişmez. Donanım Arşivi (Yusuf İpek) somut ürün/demo bekliyor; demo hazır.
+  - **Sıfır fiyat ve Google:** Fiyat karşılaştırma siteleriyle ortaklık/API ve Google Places API (resmi).
+  - **Sahibinden / Letgo ile iletişim:** İzin şartı değil, iş birliği amaçlı. Bir ortaklık olursa resmi adaptör `backend/api/providers/` altına eklenir.
+- **Hukuk ve KVKK desteği:** Ekip girişiminden (complaintr.com) alınıyor. Reklam/ticari kullanım konusu yayından önce avukatla netleştirilecek (§11).
+
+### Sayfa okuma sınırları (kural)
+1. **Tarama yok:** Eklenti yalnızca kullanıcının açtığı sayfayı okur. Arka planda başka ilan açmaz, sayfa listesi gezmez, sunucu tarafında ilan sitelerine istek atılmaz, bot/erişim korumaları aşılmaz.
+2. **Satıcıyla işimiz yok:** Satıcı adı, telefonu, profili okunmaz; açıklamadaki iletişim bilgileri maskelenir; hiçbiri gönderilmez, saklanmaz, loglanmaz.
+3. **İlan metni kalıcı saklanmaz:** Backend ilan metnini yalnızca analiz için işler. Analiz önbelleği kısa süreli tutulur ve süresi dolunca silinir.
+4. **Emsal havuzu en az veriyle:** Yalnızca kullanıcı onayıyla (opt-in); ürün kimliği, fiyat, tarih, şehir, risk etiketleri ve tekrar sayımı önlemek için ilan kimliğinin tek yönlü özeti. İlan numarası, URL, başlık veya açıklama tutulmaz. Kayıtlar sınırlı süre saklanır.
+5. **İlan içeriği yeniden yayınlanmaz:** İlan metni/fotoğrafı KelepEye sitesinde veya başka bir yerde gösterilmez; panelde yalnızca analiz için kısa, birebir alıntılar yer alır.
+6. **Marka:** Site adları ve logoları ortaklık izlenimi verecek şekilde kullanılmaz.
+7. **Geri adım hazırlığı:** Bir site itiraz ederse (ihtar, kullanım koşulu değişikliği) ilgili ayrıştırıcı hızla kapatılabilmeli; kaynak başına açma/kapama ayarı tutulur.
 
 ## 1. Hedef
 
@@ -76,7 +85,8 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 | Techolay forum | Aynı | İzin talebi gönderilecek | ⬜ (adaptör hazır, izin kapısı kapalı) |
 | Google yorumları | Mağaza satıcı puanı/yorumları | Places API (New), yer başına en fazla 5 yorum, 7 gün önbellek | ✅ Kod hazır — `GOOGLE_PLACES_API_KEY` gerekli |
 | Sıfır piyasa fiyatı | Referans fiyat | Admin API + CSV import hazır; Akakçe/Cimri/Epey ile ortaklık/API görüşmesi | 🟡 Veri girişi bekliyor |
-| İkinci el emsaller | Emsal fiyat aralığı | Eklentinin kullanıcı tarafında gördüğü ilanlar (anonim, opt-in) + izinli kaynaklar | ✅ Kod hazır (opt-in, IQR uç değer temizliği) |
+| İlan sayfası (sahibinden, letgo) | Analiz edilen ilanın kendisi | Kullanıcı tarafında sayfa okuma (§0 sınırları) | ✅ Ayrıştırıcılar hazır — canlı sayfada doğrulanmadı |
+| İkinci el emsaller | Emsal fiyat aralığı | Kullanıcıların açtığı ilanların fiyatları (anonim, opt-in, §0 kural 4) | ✅ Kod hazır (opt-in, IQR uç değer temizliği) |
 | Spec veritabanı | Darboğaz, nesil, güç tüketimi | `decision-engine/karar/data/hardware.json` (63 GPU, 44 CPU, 32 telefon; yaklaşık endeksler) | ✅ v1 — ekip gözden geçirmeli |
 
 ## 5. Yol haritası
@@ -100,6 +110,11 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 
 - [x] Site: kelepeye.dormhi.com tanıtım sayfası + `/demo` (kurgusal ilan sitesi üzerinde eklenti akışı), `site/`, `web` dalından yayın (2026-11-10)
 - [x] Demo modu: panelde "Örnek ilanlarla dene", 5 kurgusal senaryo, ayrı demo veritabanı (`extension/demo/`) (2026-11-10)
+
+**Sayfa okuma sınırlarına uyum (§0, 2026-11-11 denetimi):** Kural 1, 2, 5, 6 kodda karşılanıyor (eklenti yalnızca kendi backend'ine istek atıyor; satıcı alanları okunmuyor, açıklamadaki telefon/e-posta maskeleniyor; backend ilan sitelerine istek atmıyor). Eksikler:
+- [ ] *API Agent — kural 3:* `analyses` tablosu hiç temizlenmiyor; analiz yükü ilandan birebir alıntılar içerdiği için `ANALYSIS_CACHE_HOURS` dolan kayıtlar silinmeli (uygulama açılışında ve periyodik).
+- [ ] *API Agent — kural 4:* `price_observations` için saklama süresi yok; emsal penceresinin (`COMPARABLES_WINDOW_DAYS`) belirgin ötesindeki kayıtlar silinmeli (öneri: 180 gün).
+- [ ] *Ana oturum — kural 7:* Kaynak başına kapatma: eklenti ayarlarında sahibinden/letgo için açma/kapama ve backend'den uzaktan kapatma bayrağı (backend tarafı API Agent ile).
 
 **Ajanlara notlar (2026-11-10):**
 - *Karar Modeli Agent:* `overclock` kuralı olumsuzlamayı yakalamıyor. "overclock yapılmadı" ifadesi "Hız aşırtma ile kullanılmış" bulgusu üretiyor. Diğer kurallardaki gibi bir `unless` deseni gerekiyor.
@@ -125,7 +140,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - Forum iddiaları kaynak linki olmadan gösterilmez.
 
 ## 7. Riskler ve dikkat edilecekler
-1. **Sahibinden/Letgo verisi:** Toplu ilan verisi yalnızca resmi API ile alınacak (kurumsal başvuru, §0). API onayı gelene kadar emsaller, eklentinin kullanıcının açtığı sayfadan okuduğu ve kullanıcı onayıyla paylaşılan fiyatlardan oluşur. API gelince `backend/api/providers/` altına resmi adaptör eklenir ve sayfa okumaya bağımlılık azalır.
+1. **Sahibinden/Letgo verisi:** Sayfa okuma gri bölgede (kullanım koşulları, FSEK m.80 veri tabanı hakkı). Risk, §0'daki sınırlarla düşük tutulur: tarama yok, ilan metni saklanmaz, emsal havuzu en az veriyle ve opt-in. Asıl risk alanı emsal havuzunun büyümesi ve reklamla birlikte ticari kullanım; ikisi de yayından önce avukatla gözden geçirilecek. Site tarafında engelleme veya ihtar ihtimaline karşı ayrıştırıcılar kaynak başına kapatılabilir olmalı.
 2. **Google yorumları:** Resmi Places API yer başına en fazla 5 yorum döndürüyor ve ürün yorumu değil mekân yorumu veriyor; "tamamını" toplamak ToS ihlali olur. Ürün yorumu için Hepsiburada/Trendyol/Amazon TR ile ortaklık ya da forumlar daha verimli olabilir.
 3. **Forum izinleri:** İzin yazılı ve kapsamı net olmalı (ticari kullanım, saklama, gösterim, atıf). Mümkünse dump/API istenmeli; scraping yükü ve kırılganlık azalır.
 4. **KVKK:** İlan sahibinin kişisel verisi (isim, telefon) backend'e gönderilmez; parser bu alanları atar.
@@ -161,8 +176,8 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 
 | Kurum | Ne isteniyor | Durum |
 |---|---|---|
-| Sahibinden | Kurumsal ilan/fiyat API'si | ⬜ Mail gönderilecek |
-| Letgo | Kurumsal API | ⬜ Mail gönderilecek |
+| Sahibinden | İş birliği (izin şartı değil, §0) | ⬜ İsteğe bağlı tanıtım maili |
+| Letgo | İş birliği (izin şartı değil, §0) | ⬜ İsteğe bağlı tanıtım maili |
 | Donanım Arşivi (Yusuf İpek) | Forum içerik erişimi (tercihen döküm/API) | ⏳ Talep edildi; somut ürün/demo bekleniyor |
 | DonanımHaber | Forum içerik erişimi | ⬜ |
 | Techolay | Forum içerik erişimi | ⬜ |
@@ -170,7 +185,7 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 | Google Cloud | Places API (New) kotası | ⬜ |
 | Anthropic | Claude API (ekip lideri desteği) | ⏳ |
 
-**Her API/izin başvurusunda sorulacak:** Ürün ücretsiz ve açık kaynak, gelir bağlamsal reklamdan (§11). Verinin reklam gösterilen bir arayüzde kullanılmasına ve ticari kullanıma izin var mı? Atıf/gösterim koşulları neler?
+**Her API/izin/iş birliği görüşmesinde sorulacak:** Ürün ücretsiz ve açık kaynak, gelir bağlamsal reklamdan (§11). Verinin reklam gösterilen bir arayüzde kullanılmasına ve ticari kullanıma izin var mı? Atıf/gösterim koşulları neler?
 
 ## 11. Gelir modeli
 
