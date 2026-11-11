@@ -114,3 +114,13 @@
 .mock-panel .prices > div { padding: 7px 8px; }
 .mock-panel .prices span { font-size: 10px; }
 .mock-panel .prices b { font-size: 13px; overflow: visible; }
+
+/* Geliştiren */
+.maker { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.maker-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.maker-name { display: block; margin-top: 2px; font-size: 16px; }
+.maker-links { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.maker-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-size: 14px; font-weight: 600; transition: border-color .15s ease, color .15s ease; }
+.maker-links a:hover { border-color: var(--accent); color: var(--accent-ink); }
+.maker-links svg { width: 16px; height: 16px; flex: none; }
