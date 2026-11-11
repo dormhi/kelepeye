@@ -26,8 +26,8 @@ Yazım kuralları: her tarih `## YYYY-MM-DD` başlığıyla, altında `### Böl�
 ### Yaklaşım
 
 - **Veri erişim ilkeleri:** İlan siteleri için KelepEye yalnızca kullanıcının kendi açtığı ilan sayfasını, kendi tarayıcısında okur; arka planda başka sayfa açmaz, site taramaz. İlan metni sunucuda kalıcı saklanmaz; emsal fiyat havuzu yalnızca kullanıcı onayıyla ve en az veriyle tutulur. Forum içerikleri yalnızca forum sahiplerinin izniyle kullanılır.
-- **Çekirdek planı (KelepEye Core):** Bütün yapay zekâ işlerini yöneten tek bir motor planlandı. Bir karar modeli ilan türünü ve ürünü yalnızca katalogdaki seçenekler arasından seçer; fiyat, risk ve darboğaz hesaplanır; dil modeli yalnızca sonucu anlatır ve her çıktı denetlenir. Kapsam: ekran kartı, işlemci, RAM, SSD, hazır sistem (parça toplamıyla değerleme), laptop, telefon ve oyun konsolu. Web'den toplanan fiyatlar yalnızca kaynağı ve tarihiyle kullanılacak.
-- **Anlatım modeli:** Özetler için hafif ve ekonomik dil modelleri seçildi; model anahtarları yalnızca sunucuda. Model yoksa ya da denetimden geçmeyen bir şey yazarsa KelepEye şablon özete döner.
+- **Çekirdek planı (KelepEye Core):** Bütün yapay zekâ işlerini yöneten tek bir motor planlandı. Tek bir hafif dil modeli ilan türünü ve ürünü yalnızca kodun verdiği seçenekler arasından seçer; fiyat, risk ve darboğaz kurallı motorda hesaplanır; model sonucu yalnızca anlatır ve her çıktı denetlenir. Kapsam: ekran kartı, işlemci, RAM, SSD, hazır sistem (parça toplamıyla değerleme), laptop, telefon ve oyun konsolu. Web'den toplanan fiyatlar yalnızca kaynağı ve tarihiyle kullanılacak.
+- **Tek model:** Bütün yapay zekâ işleri için hafif ve ekonomik tek bir dil modeli (DeepSeek v4.1 flash) seçildi; model anahtarı yalnızca sunucuda. Model yoksa ya da denetimden geçmeyen bir şey yazarsa KelepEye şablon özete döner.
 - **Forum iş birlikleri:** Anlaşma yapılan forumlardaki deneyim ve incelemelerin, kaynağına bağlantı verilerek "bilinen sorunlar" kartlarına dönüşmesi planlandı (laptop, ekran kartı, telefon, konsol, oyun kolu).
 
 ## 2026-11-10

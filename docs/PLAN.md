@@ -23,7 +23,7 @@
 6. **Marka:** Site adları ve logoları ortaklık izlenimi verecek şekilde kullanılmaz.
 7. **Geri adım hazırlığı:** Bir site itiraz ederse (ihtar, kullanım koşulu değişikliği) ilgili ayrıştırıcı hızla kapatılabilmeli; kaynak başına açma/kapama ayarı tutulur.
 
-> **Çekirdek (KelepEye Core):** tek yapay zekâ motoru; kararlar, mimari ve kilometre taşları [`CORE.md`](CORE.md)'de (2026-11-11, kullanıcı + Jev danışması).
+> **Çekirdek (KelepEye Core):** tek yapay zekâ motoru; kararlar, mimari ve kilometre taşları [`CORE.md`](CORE.md)'de (2026-11-11). Sistemde tek model var: DeepSeek v4.1 flash. Jev yalnızca geliştirme sırasında tasarım danışmanı, ürünün parçası değil.
 
 ## 1. Hedef
 
@@ -132,18 +132,15 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 
 **Darboğaz ve kullanıcı sistemi (2026-11-11):** Darboğaz için kullanıcının sistemi yalnızca kendi girdiği ayarlardan gelir (işlemci, ekran kartı, çözünürlük, kullanım); eklenti bilgisayarı taramaz. Panelde "Senin sistemin" satırı: ekran kartı ilanında işlemci, işlemci ilanında ekran kartı gösterilir; "Sistemime göre değerlendir" kapatılınca ilan yalnızca ürün olarak değerlendirilir ve hiçbir kullanıcı bilgisi gönderilmez. Sistem girilmemişse satır bunu söyler ve ayarlara götürür. Laptop/masaüstü ilanları kendi içindeki parçalarla değerlendirilir. Site demosunda sistem seçimi var: ekran kartı ilanlarında 9 işlemci, işlemci ilanında 5 ekran kartı ve 3 çözünürlük; her kombinasyon motordan önceden hesaplanır, "Belirtme" yalnızca ürün demektir (senaryo 3: Ryzen 5 2600 ile PAZARLIK YAP, 7800X3D ile veya yalnızca ürün olarak AL). Test: `extension/tests/system.mjs`.
 
-**Anlatım katmanı kararı (2026-11-11):** Claude modelleri bu iş için gereğinden güçlü ve pahalı. Anlatım katmanı yalnızca hazır sonucu Türkçe özete çeviriyor ve denetleniyor; DeepSeek / GLM "flash" sınıfı modeller yeterli. Model anahtarı her zaman sunucuda kalır; eklenti sağlayıcıyı bilmez.
-- [ ] *Karar Modeli Agent — sağlayıcıdan bağımsız anlatım:* `narrative.py` yalnızca Anthropic'e bağlı. Sağlayıcı ortam değişkeniyle seçilmeli:
-  - `KARAR_NARRATOR=template|openai_compat|anthropic` — **varsayılan `template`** (LLM yok, maliyet ve veri aktarımı sıfır).
-  - `openai_compat` için `KARAR_LLM_BASE_URL`, `KARAR_LLM_API_KEY`, `KARAR_MODEL` (DeepSeek, GLM veya kendi sunucumuzdaki açık model; OpenAI uyumlu `chat/completions`, JSON modu).
-  - Mevcut denetim aynen korunur: şemaya uymayan yanıt, ilanda geçmeyen alıntı, kaynaksız forum iddiası veya motorun üretmediği TL tutarı → şablon özete düşülür. `meta.narrator` hangi yolun kullanıldığını yazar.
-  - Testler ağsız: sahte sağlayıcı yanıtlarıyla (geçerli, şemadışı, uydurma sayı, zaman aşımı).
+**Model kararı (2026-11-11):** Claude modelleri bu iş için gereğinden güçlü ve pahalı. Sistemde **tek bir dil modeli** çalışır: **DeepSeek v4.1 flash** (büyük ihtimalle opencode'un ücretsiz uç noktası; OpenAI uyumlu API). Seçenekli kararlar, web fiyat gözlemleri ve anlatım bu modelle; ayrıntı [`CORE.md`](CORE.md). Model anahtarı yalnızca Core'da; eklenti sağlayıcıyı bilmez.
+- [ ] *Core Agent — model istemcisi:* OpenAI uyumlu tek istemci (`KELEPEYE_LLM_BASE_URL`, `KELEPEYE_LLM_API_KEY`, `KELEPEYE_LLM_MODEL`), JSON çıktı doğrulaması, fail-open; varsayılan anlatım şablon (`KELEPEYE_NARRATOR=template`).
+- [ ] *Karar Modeli Agent:* `narrative.py` şablon özet ve denetim (uydurma sayı, ilanda olmayan alıntı, kaynaksız iddia) kütüphane olarak kalır; Anthropic'e bağlı LLM çağrısı Core'un model istemcisine taşınır. Testler ağsız: sahte model yanıtlarıyla (geçerli, şemadışı, uydurma sayı, zaman aşımı).
+- [ ] *Değerlendirme:* 100 ilanlık set kurulunca şablon ile DeepSeek v4.1 flash aynı ilanlarda karşılaştırılır: şemaya uyma oranı, denetimden geçme oranı, Türkçe kalitesi (elle puan), gecikme ve ilan başı maliyet.
 - [ ] *Karar Modeli Agent — gerçek ilan başlıklarıyla katalog eşleşmesi (2026-11-11):*
   - "3900X / RTX 3080 / X570 / 32GB Komple Sistem" (masaüstü) → hiçbir parça bulunamadı: Ryzen 9 3900X katalogda yok ve "RTX 3080" bu başlıkta yakalanmadı (aynı ifade laptop başlığında yakalanıyor).
   - Laptop ilanlarında ekran kartı masaüstü kartıyla eşleşiyor (laptop "RTX 3060" → `gpu/nvidia/rtx-3060-12gb`). Laptop GPU'ları daha zayıf ve ucuz; fiyat ve darboğaz yanlış çıkar. Faz 2 laptop kategorisinde mobil GPU/CPU (ör. i7-10750H, "Laptop GPU") ayrı ürün olmalı.
   - Özellik tablosu artık dolu geliyor (ör. "İşlemci: AMD Ryzen 9 3900X", "Ekran Kartı Modeli: RTX 4060"); eşleşmede başlıktan önce bu alanlar kullanılabilir.
-- [ ] *Değerlendirme:* 100 ilanlık set kurulunca şablon, DeepSeek flash ve GLM flash aynı ilanlarda karşılaştırılır: şemaya uyma oranı, denetimden geçme oranı, Türkçe kalitesi (elle puan), gecikme ve ilan başı maliyet. Fark küçükse şablonla devam.
-- [ ] *KVKK:* Seçilen sağlayıcının veri işleme yeri ve politikası ekip hukuk desteğiyle gözden geçirilir; gizlilik metninde sağlayıcı adı geçer. Giden veri: satıcı bilgisinden arındırılmış ilan metni ve kullanıcının isteğe bağlı sistem bilgisi. Varsa ücretli API katmanı tercih edilir.
+- [ ] *KVKK ve kullanım koşulları:* Ücretsiz uç noktanın ticari/sunucu tarafı kullanıma izin verip vermediği, hız sınırları, verinin saklanıp eğitimde kullanılıp kullanılmadığı ve işlendiği yer ekip hukuk desteğiyle gözden geçirilir; gizlilik metninde sağlayıcı adı geçer. Giden veri: satıcı bilgisinden arındırılmış ilan metni ve kullanıcının isteğe bağlı sistem bilgisi. Varsa ücretli API katmanı tercih edilir.
 
 ### Faz 2 — Forum bilgisi + işlemci/laptop (4 hafta)
 - [ ] İzni gelen forumların `start_urls` / döküm verisi ile doldurulması (altyapı hazır)

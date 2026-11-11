@@ -84,7 +84,7 @@ NODE_PATH=$(npm root -g) node extension/tests/sources.mjs
 | `GOOGLE_PLACES_API_KEY` | Mağaza satıcıları için Google puan/yorumları |
 | `DB_PATH` | SQLite dosyası (varsayılan `data/app.db`) |
 
-> Anlatım katmanı sağlayıcıdan bağımsız hale getirilecek (DeepSeek / GLM gibi OpenAI uyumlu uç noktalar, varsayılan şablon); bkz. `docs/PLAN.md`. Model anahtarları yalnızca sunucuda tutulur, eklentiye hiçbir zaman girmez.
+> Yapay zekâ işleri KelepEye Core'a taşınıyor: tek model (DeepSeek v4.1 flash, OpenAI uyumlu uç nokta), varsayılan şablon özet; bkz. `docs/CORE.md`. Model anahtarları yalnızca sunucuda tutulur, eklentiye hiçbir zaman girmez.
 
 ### Veri besleme
 
