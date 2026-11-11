@@ -104,7 +104,12 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
 - [x] Karar motoru: 40+ risk kuralı (GPU/CPU/laptop/telefon/dolandırıcılık), fiyat modeli, darboğaz/VRAM/PSU analizi, Claude ile doğrulanmış anlatım
 - [x] Ingestion: izin kapılı XenForo tarayıcı (robots.txt, hız sınırı), JSONL döküm içe aktarma, CSV fiyat import, kaynak silme
 - [x] Uçtan uca test: Chromium'a yüklenen eklenti + çalışan backend ile fixture ilan
-- [ ] Ayrıştırıcıların gerçek sahibinden/letgo sayfalarında doğrulanması (seçiciler canlı sayfada test edilmedi)
+- [x] Ayrıştırıcıların gerçek sahibinden/letgo sayfalarında doğrulanması (2026-11-11; 4 sahibinden + 2 letgo ilanı, kullanıcının kendi Chrome'unda). Bulunan ve düzeltilenler:
+  - sahibinden: özellik tablosu `dl > div > dt/dd` yapısına geçmiş (eskiden boş geliyordu); konum `p.classifiedLocation`; fiyat ve sayfa yolu JSON-LD'den. **Kategori, tüm kategorileri içeren site menüsünden okunuyordu** (her ilan "ekran kartı" sayılabilirdi) → JSON-LD `BreadcrumbList`. Satıcı türü "Kimden" alanından; mağaza adı yalnızca mağaza ilanında, boş kalıp öğeler atlanarak.
+  - letgo: `data-aut-id` öğeleri kalkmış (eski seçiciler hiç çalışmıyordu) → `listing-name`, `listing-feature-list-item`, `listing-description`, `summary-lower`; JSON-LD'deki `offers.seller` satıcı adı içerdiği için okunmuyor; letgo'da güvenilir mağaza işareti yok → `seller_type: unknown`.
+  - İlan tarihi artık okunuyor (`posted_at`, "08 Kasım 2026" ve "13 Eki 2026" biçimleri).
+  - Gerçek sayfalar repoya kaydedilmedi (satıcı verisi ve başkasının içeriği); yapıyı taklit eden kurgusal test sayfaları + `extension/tests/parsers.mjs`.
+  - Not: sahibinden ilk girişte bot doğrulaması gösteriyor; Claude'un kendi tarayıcısında insan girişiyle bile geçilemedi. Eklenti kullanıcının oturumunda çalıştığı için etkilenmez.
 - [ ] Gerçek Claude API anahtarıyla anlatım katmanının denenmesi
 - [ ] 100 gerçek ilanlık değerlendirme seti (elle etiketlenmiş: makul fiyat + karar)
 
@@ -131,6 +136,10 @@ Ajanların görev tanımları: [`docs/agents/decision-engine.md`](agents/decisio
   - `openai_compat` için `KARAR_LLM_BASE_URL`, `KARAR_LLM_API_KEY`, `KARAR_MODEL` (DeepSeek, GLM veya kendi sunucumuzdaki açık model; OpenAI uyumlu `chat/completions`, JSON modu).
   - Mevcut denetim aynen korunur: şemaya uymayan yanıt, ilanda geçmeyen alıntı, kaynaksız forum iddiası veya motorun üretmediği TL tutarı → şablon özete düşülür. `meta.narrator` hangi yolun kullanıldığını yazar.
   - Testler ağsız: sahte sağlayıcı yanıtlarıyla (geçerli, şemadışı, uydurma sayı, zaman aşımı).
+- [ ] *Karar Modeli Agent — gerçek ilan başlıklarıyla katalog eşleşmesi (2026-11-11):*
+  - "3900X / RTX 3080 / X570 / 32GB Komple Sistem" (masaüstü) → hiçbir parça bulunamadı: Ryzen 9 3900X katalogda yok ve "RTX 3080" bu başlıkta yakalanmadı (aynı ifade laptop başlığında yakalanıyor).
+  - Laptop ilanlarında ekran kartı masaüstü kartıyla eşleşiyor (laptop "RTX 3060" → `gpu/nvidia/rtx-3060-12gb`). Laptop GPU'ları daha zayıf ve ucuz; fiyat ve darboğaz yanlış çıkar. Faz 2 laptop kategorisinde mobil GPU/CPU (ör. i7-10750H, "Laptop GPU") ayrı ürün olmalı.
+  - Özellik tablosu artık dolu geliyor (ör. "İşlemci: AMD Ryzen 9 3900X", "Ekran Kartı Modeli: RTX 4060"); eşleşmede başlıktan önce bu alanlar kullanılabilir.
 - [ ] *Değerlendirme:* 100 ilanlık set kurulunca şablon, DeepSeek flash ve GLM flash aynı ilanlarda karşılaştırılır: şemaya uyma oranı, denetimden geçme oranı, Türkçe kalitesi (elle puan), gecikme ve ilan başı maliyet. Fark küçükse şablonla devam.
 - [ ] *KVKK:* Seçilen sağlayıcının veri işleme yeri ve politikası ekip hukuk desteğiyle gözden geçirilir; gizlilik metninde sağlayıcı adı geçer. Giden veri: satıcı bilgisinden arındırılmış ilan metni ve kullanıcının isteğe bağlı sistem bilgisi. Varsa ücretli API katmanı tercih edilir.
 

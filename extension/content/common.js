@@ -88,6 +88,33 @@
     return null;
   };
 
+  // JSON-LD BreadcrumbList -> ["İkinci El ve Sıfır Alışveriş", "Bilgisayar", ...]
+  NS.jsonLdBreadcrumb = () => {
+    for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        const data = JSON.parse(s.textContent);
+        const bc = [].concat(data["@graph"] || data).find((x) => x && [].concat(x["@type"]).includes("BreadcrumbList"));
+        if (bc && Array.isArray(bc.itemListElement)) {
+          return bc.itemListElement
+            .slice().sort((a, b) => (a.position || 0) - (b.position || 0))
+            .map((i) => (i.name || (i.item && i.item.name) || "").trim()).filter(Boolean);
+        }
+      } catch (_) { /* yok say */ }
+    }
+    return [];
+  };
+
+  // "08 Kasım 2026" -> "2026-11-08"
+  const AYLAR = { ocak: 1, subat: 2, mart: 3, nisan: 4, mayis: 5, haziran: 6, temmuz: 7, agustos: 8, eylul: 9, ekim: 10, kasim: 11, aralik: 12 };
+  // Kısaltmalar da kabul edilir ("13 Eki 2026", "4 Kas 2026"): ayın ilk üç harfi yeter.
+  const AY_KISA = Object.fromEntries(Object.entries(AYLAR).map(([k, v]) => [k.slice(0, 3), v]));
+  NS.parseTrDate = (s) => {
+    const m = fold(s).match(/(\d{1,2})\s+([a-z]+)\.?\s+(\d{4})/);
+    const ay = m && (AYLAR[m[2]] || AY_KISA[m[2].slice(0, 3)]);
+    if (!ay) return null;
+    return `${m[3]}-${String(ay).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  };
+
   NS.meta = (name) => {
     const el = document.querySelector(`meta[property="${name}"], meta[name="${name}"], meta[itemprop="${name}"]`);
     return el ? el.getAttribute("content") : null;

@@ -60,6 +60,12 @@ Sistem testi (backend çalışırken; aynı ilanı sistemle ve yalnızca ürün 
 NODE_PATH=$(npm root -g) node extension/tests/system.mjs
 ```
 
+Ayrıştırıcı testi (backend gerekmez; gerçek 2026 sayfa yapısını taklit eden kurgusal sayfalar):
+
+```bash
+NODE_PATH=$(npm root -g) node extension/tests/parsers.mjs
+```
+
 Kaynak kapatma testi (backend gerekmez, 8787 portu boş olmalı):
 
 ```bash
