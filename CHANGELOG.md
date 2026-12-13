@@ -4,6 +4,12 @@ KelepEye'da neyin, ne zaman değiştiği. Bu dosya sitedeki [değişiklik günl�
 
 Yazım kuralları: her tarih `## YYYY-MM-DD` başlığıyla, altında `### Bölüm` başlıkları ve `- **Başlık:** açıklama` maddeleri. Herkese açık bir sayfa olduğu için iç notlar, kişi adları, başvuru durumları ve güvenlik ayrıntıları yazılmaz.
 
+## 2026-12-14
+
+### Proje
+
+- **İngilizce README:** Projenin tanıtım ve kurulum belgesi İngilizceye çevrildi (`README.en.md`); iki sürümün başında diğer dile geçiş bağlantısı var. Her iki belgeye de KelepEye'ın veri erişim ilkelerini özetleyen kısa bir bölüm ve değişiklik günlüğü bağlantısı eklendi.
+
 ## 2026-11-11
 
 ### Eklenti

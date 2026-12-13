@@ -1,3 +1,5 @@
+**Türkçe** · [English](README.en.md)
+
 # KelepEye
 
 > **Kelepir mi, kazık mı? KelepEye'a sor.**
@@ -22,6 +24,13 @@ birleştirip **AL / PAZARLIK YAP / ALMA** kararı, *olması gereken fiyat*, *tek
 2. Backend ürünü kanonik kataloğa eşler (`RTX3060Ti` → `gpu/nvidia/rtx-3060-ti`), sıfır fiyatı, son 60 günün emsallerini, forum kanıtlarını ve mağaza yorumlarını toplar.
 3. Karar motoru deterministik olarak riskleri (ilandan birebir alıntıyla), adil/teklif/vazgeçme fiyatlarını ve darboğazı hesaplar.
 4. Claude bu sonuçları Türkçe ana yoruma çevirir. Çıktı doğrulanır: uydurma alıntı, kaynaksız forum iddiası veya motorun üretmediği bir TL tutarı varsa ilgili kısım atılır ya da şablon özete düşülür.
+
+## Veri erişim ilkeleri
+
+- KelepEye **yalnızca kullanıcının açtığı ilan sayfasını**, kullanıcının kendi tarayıcısında okur. Arka planda başka sayfa açmaz, ilan sitelerini taramaz.
+- İlan metni sunucuda kalıcı saklanmaz. Emsal fiyat havuzu kullanıcı onaylıdır ve en az veriyi tutar (ürün, fiyat, tarih, şehir).
+- Forum içerikleri yalnızca forum sahiplerinin yazılı izniyle kullanılır.
+- Ayrıntı: [`docs/PLAN.md`](docs/PLAN.md) §0.
 
 ## Kurulum (yerel)
 
@@ -119,7 +128,7 @@ Uçtan uca (backend 8787'de çalışırken, Playwright gerekli):
 NODE_PATH=$(npm root -g) node extension/tests/e2e.mjs
 ```
 
-Plan ve ilerleme: [docs/PLAN.md](docs/PLAN.md)
+Plan ve ilerleme: [docs/PLAN.md](docs/PLAN.md) · Değişiklik günlüğü: [CHANGELOG.md](CHANGELOG.md), sitede [kelepeye.dormhi.com/changelog](https://kelepeye.dormhi.com/changelog/)
 
 ## Lisans
 
