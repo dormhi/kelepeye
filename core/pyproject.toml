@@ -1,0 +1,16 @@
+[project]
+name = "kelepeye-core"
+version = "0.1.0"
+description = "KelepEye Core: tek yapay zekâ motoru (iç servis)"
+requires-python = ">=3.11"
+dependencies = ["karar", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "pydantic>=2.6", "jsonschema>=4.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kelepeye_core*"]

@@ -3,7 +3,7 @@
   "$id": "analysis.schema.json",
   "title": "Analysis",
   "description": "Karar motorunun çıktısı; eklenti side panel'inde gösterilir.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "object",
   "required": [
     "verdict",
@@ -250,7 +250,7 @@
     },
     "meta": {
       "type": "object",
-      "description": "engine_version, generated_at, narrator, cached, llm_error, validation, price_shared"
+      "description": "engine_version, generated_at, narrator, cached, llm_error, validation, price_shared; Core üzerinden: core_version, trace (adım, ms, sonuç), degraded (model_unavailable, model_not_configured, summary_rejected, validation_failed, core_unreachable)"
     }
   },
   "additionalProperties": false

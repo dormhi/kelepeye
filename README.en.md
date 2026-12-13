@@ -13,7 +13,8 @@ The product and its interface are in Turkish. Interface labels below are given i
 |---|---|
 | `extension/` | Chrome MV3 extension (Sahibinden/Letgo parsers + side panel) |
 | `backend/` | FastAPI: analysis endpoint, comparables and new prices, forum search, Google Places |
-| `decision-engine/` | Decision model (`karar` package): risk rules, pricing model, bottleneck analysis, Claude narration |
+| `decision-engine/` | Decision engine (`karar` package): risk rules, pricing model, bottleneck analysis, narration checks |
+| `core/` | KelepEye Core: the single AI engine (internal service; model client, pipeline, usage log) — see `core/README.md` (in Turkish) |
 | `ingestion/` | Data collection from permitted forum sources, dump and price imports |
 | `shared/` | JSON schemas between modules and the database schema |
 | `docs/` | Plan and agent task definitions (in Turkish) |
@@ -93,8 +94,9 @@ NODE_PATH=$(npm root -g) node extension/tests/sources.mjs
 | `ADMIN_KEY` | `/v1/admin/*` endpoints |
 | `GOOGLE_PLACES_API_KEY` | Google ratings and reviews for store sellers |
 | `DB_PATH` | SQLite file (default `data/app.db`) |
+| `KELEPEYE_CORE_URL` / `KELEPEYE_CORE_KEY` | Runs analysis in KelepEye Core (internal address and key). If empty, the engine runs inside the backend |
 
-> AI work is moving into KelepEye Core: a single model (DeepSeek v4.1 flash, OpenAI-compatible endpoint) with the template summary as the default; see [`docs/CORE.md`](docs/CORE.md) (in Turkish). Model keys are kept on the server only and never enter the extension.
+> AI work has moved into KelepEye Core (M0): a single model (DeepSeek v4.1 flash, OpenAI-compatible endpoint) with the template summary as the default; see `core/README.md` and [`docs/CORE.md`](docs/CORE.md) (in Turkish). `ANTHROPIC_API_KEY` / `KARAR_MODEL` only apply to the legacy local path used when Core is not configured. Model keys are kept on the server only and never enter the extension.
 
 ### Data feeds
 

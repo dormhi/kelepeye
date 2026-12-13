@@ -8,8 +8,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -e decision-engine -e backend -e ingestion pytest
-      - run: pytest -q decision-engine/tests backend/tests ingestion/tests
+      - run: pip install -e decision-engine -e backend -e ingestion -e core pytest jsonschema
+      - run: pytest -q decision-engine/tests backend/tests ingestion/tests core/tests
         env: { KARAR_LLM: "off" }
       - name: Demo sitesi verisi güncel mi
         run: python site/tools/build_demo_data.py && git diff --exit-code site/demo/data.js

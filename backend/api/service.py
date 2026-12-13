@@ -6,6 +6,8 @@ import json
 import logging
 import sqlite3
 
+import httpx
+
 from karar import analyze as engine_analyze
 from karar import catalog
 from karar.models import Analysis, AnalysisContext, Listing
@@ -57,8 +59,34 @@ def build_context(conn: sqlite3.Connection, settings: Settings, listing: Listing
     return ctx
 
 
+def run_analysis(settings: Settings, listing: Listing, ctx: AnalysisContext,
+                 core_http: httpx.Client | None = None) -> Analysis:
+    """Analizi Core'da çalıştırır (KELEPEYE_CORE_URL tanımlıysa); Core'a ulaşılamazsa motor yerelde
+    modelsiz çalışır ve `meta.degraded` işaretlenir. Core tanımlı değilse eski yerel yol."""
+    if not settings.core_url:
+        return engine_analyze(listing, ctx)
+    url = settings.core_url.rstrip("/") + "/v1/analyze"
+    headers = {"X-Core-Key": settings.core_key} if settings.core_key else {}
+    body = {"listing": listing.model_dump(mode="json"), "context": ctx.model_dump(mode="json")}
+    try:
+        if core_http is not None:
+            r = core_http.post(url, json=body, headers=headers, timeout=settings.core_timeout_s)
+        else:
+            with httpx.Client(timeout=settings.core_timeout_s) as http:
+                r = http.post(url, json=body, headers=headers)
+        if r.status_code == 200:
+            return Analysis.model_validate(r.json())
+        log.warning("Core yanıtı %s", r.status_code)
+    except (httpx.HTTPError, ValueError) as e:
+        log.warning("Core'a ulaşılamadı: %s", type(e).__name__)
+    a = engine_analyze(listing, ctx, use_llm=False)
+    a.meta["degraded"] = ["core_unreachable"]
+    return a
+
+
 def analyze_listing(conn: sqlite3.Connection, settings: Settings, listing: Listing,
-                    share_price: bool = False, use_cache: bool = True) -> Analysis:
+                    share_price: bool = False, use_cache: bool = True,
+                    core_http: httpx.Client | None = None) -> Analysis:
     key = cache_key(listing)
     if use_cache:
         row = conn.execute(
@@ -70,7 +98,7 @@ def analyze_listing(conn: sqlite3.Connection, settings: Settings, listing: Listi
             return a
 
     ctx = build_context(conn, settings, listing)
-    a = engine_analyze(listing, ctx)
+    a = run_analysis(settings, listing, ctx, core_http)
 
     if share_price and ctx.product_id and listing.currency == "TRY":
         flags = sorted({f.severity for f in a.findings if f.kind in ("risk", "suspicious")})

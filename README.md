@@ -12,7 +12,8 @@ birleştirip **AL / PAZARLIK YAP / ALMA** kararı, *olması gereken fiyat*, *tek
 |---|---|
 | `extension/` | Chrome MV3 eklentisi (sahibinden/letgo ayrıştırıcıları + side panel) |
 | `backend/` | FastAPI: analiz uç noktası, emsal/sıfır fiyat, forum araması, Google Places |
-| `decision-engine/` | Karar modeli (`karar` paketi): risk kuralları, fiyat modeli, darboğaz, Claude anlatımı |
+| `decision-engine/` | Karar motoru (`karar` paketi): risk kuralları, fiyat modeli, darboğaz, anlatım denetimi |
+| `core/` | KelepEye Core: tek yapay zekâ motoru (iç servis; model istemcisi, akış, kullanım kaydı) — bkz. `core/README.md` |
 | `ingestion/` | İzinli forum kaynaklarından veri toplama, döküm ve fiyat içe aktarma |
 | `shared/` | Modüller arası JSON şemaları ve veritabanı şeması |
 | `docs/` | Plan ve ajan görev tanımları |
@@ -92,8 +93,9 @@ NODE_PATH=$(npm root -g) node extension/tests/sources.mjs
 | `ADMIN_KEY` | `/v1/admin/*` uç noktaları |
 | `GOOGLE_PLACES_API_KEY` | Mağaza satıcıları için Google puan/yorumları |
 | `DB_PATH` | SQLite dosyası (varsayılan `data/app.db`) |
+| `KELEPEYE_CORE_URL` / `KELEPEYE_CORE_KEY` | Analizi KelepEye Core'da çalıştırır (iç adres ve anahtar). Boşsa motor backend içinde çalışır |
 
-> Yapay zekâ işleri KelepEye Core'a taşınıyor: tek model (DeepSeek v4.1 flash, OpenAI uyumlu uç nokta), varsayılan şablon özet; bkz. `docs/CORE.md`. Model anahtarları yalnızca sunucuda tutulur, eklentiye hiçbir zaman girmez.
+> Yapay zekâ işleri KelepEye Core'a taşındı (M0): tek model (DeepSeek v4.1 flash, OpenAI uyumlu uç nokta), varsayılan şablon özet; bkz. `core/README.md` ve `docs/CORE.md`. `ANTHROPIC_API_KEY` / `KARAR_MODEL` yalnızca Core kullanılmadığında çalışan eski yerel yola aittir. Model anahtarları yalnızca sunucuda tutulur, eklentiye hiçbir zaman girmez.
 
 ### Veri besleme
 

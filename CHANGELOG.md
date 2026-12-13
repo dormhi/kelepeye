@@ -6,6 +6,12 @@ Yazım kuralları: her tarih `## YYYY-MM-DD` başlığıyla, altında `### Böl�
 
 ## 2026-12-14
 
+### Çekirdek
+
+- **KelepEye Core ilk sürümü:** Bütün yapay zekâ işlerini yöneten çekirdek servis yazıldı ve analizler artık onun üzerinden geçiyor. Çekirdek tek bir dil modeliyle çalışacak şekilde tasarlandı; model yalnızca hazır sonucu anlatıyor, yanıtı önce şemaya göre doğrulanıyor, sonra uydurma fiyat ve uydurma alıntıya karşı denetleniyor. Model kapalıysa, yanıt vermezse ya da denetimden geçmezse analiz durmuyor, şablon özetle devam ediyor ve bu durum sonuçta işaretleniyor.
+- **Dayanıklılık:** Sunucu çekirdeğe ulaşamazsa analizi kendi içinde, modelsiz olarak yapıyor; kullanıcı her durumda bir sonuç görüyor.
+- **Gizlilik:** Model çağrılarının kaydında yalnızca adım, süre ve kullanım miktarı tutuluyor; ilan metni ve kişisel veri tutulmuyor. Çekirdek dışarıya kapalı, yalnızca KelepEye sunucusu erişebiliyor.
+
 ### Proje
 
 - **İngilizce README:** Projenin tanıtım ve kurulum belgesi İngilizceye çevrildi (`README.en.md`); iki sürümün başında diğer dile geçiş bağlantısı var. Her iki belgeye de KelepEye'ın veri erişim ilkelerini özetleyen kısa bir bölüm ve değişiklik günlüğü bağlantısı eklendi.

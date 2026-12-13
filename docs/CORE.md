@@ -1,6 +1,6 @@
 # KelepEye Core — çekirdek planı
 
-> Durum: plan (2026-11-11) · Sahibi: ana oturum (koordinasyon) · İlgili: [`PLAN.md`](PLAN.md), [`agents/decision-engine.md`](agents/decision-engine.md), [`agents/api-agent.md`](agents/api-agent.md)
+> Durum: M0 tamamlandı (2026-12-14), M1 sırada · Sahibi: ana oturum (koordinasyon) · İlgili: [`PLAN.md`](PLAN.md), [`agents/decision-engine.md`](agents/decision-engine.md), [`agents/api-agent.md`](agents/api-agent.md)
 
 KelepEye Core, ürünün **tek yapay zekâ motorudur**: model çağrıları, karar akışı, fiyat zekâsı, kullanım/maliyet takibi ve çıktı denetimi buradadır. complaintr'daki Core'un (`apps/core`) KelepEye karşılığıdır: yüzeyler (eklenti, site demosu, ileride sohbet) Core'u doğrudan değil backend üzerinden çağırır; Core dışarıya kapalıdır.
 
@@ -141,7 +141,7 @@ Kategoriye göre öne çıkan konular: laptop (menteşe, ısınma, batarya), ekr
 
 | # | Hedef | Bitti sayılır |
 |---|---|---|
-| M0 | **İskelet:** `core/` servisi, Docker, iç anahtar, model istemcisi (fail-open, JSON doğrulama), kullanım tablosu, backend → Core iletimi | Mevcut tüm testler Core üzerinden geçer; model kapalıyken de doğru sonuç |
+| M0 ✅ | **İskelet:** `core/` servisi, Docker, iç anahtar, model istemcisi (fail-open, JSON doğrulama), kullanım tablosu, backend → Core iletimi | Mevcut tüm testler Core üzerinden geçer; model kapalıyken de doğru sonuç — **2026-12-14:** 20 Core testi + 5 yönlendirme testi; eklentinin uçtan uca, demo ve sistem testleri gerçek Core + backend ile geçti |
 | M1 | **Ekran kartı uçtan uca:** ilan türü kapısı, seçenekli aday seçimi, emsal → web gözlemi → amortisman, anlatım, çıktı denetimi | 30 gerçek GPU ilanlık değerlendirme setinde kimlik ≥%95, kaynaksız rakam 0 |
 | M2 | CPU, RAM, SSD | Katalog + uyum kuralları + set |
 | M3 | Hazır sistem (parça toplamı) | Parça bulma oranı, "parça parça alsan" farkı |

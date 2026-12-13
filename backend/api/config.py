@@ -18,6 +18,10 @@ class Settings:
     comparables_window_days: int = field(default_factory=lambda: int(os.environ.get("COMPARABLES_WINDOW_DAYS", "60")))
     rate_limit_per_minute: int = field(default_factory=lambda: int(os.environ.get("RATE_LIMIT_PER_MIN", "30")))
     cors_origins: list[str] = field(default_factory=lambda: os.environ.get("CORS_ORIGINS", "chrome-extension://*").split(","))
+    # KelepEye Core (iç servis). Tanımlıysa analiz Core'da yapılır; boşsa motor yerelde çalışır (eski yol).
+    core_url: str | None = field(default_factory=lambda: os.environ.get("KELEPEYE_CORE_URL") or None)
+    core_key: str | None = field(default_factory=lambda: os.environ.get("KELEPEYE_CORE_KEY") or None)
+    core_timeout_s: float = field(default_factory=lambda: float(os.environ.get("KELEPEYE_CORE_TIMEOUT", "45")))
 
 
 def get_settings() -> Settings:

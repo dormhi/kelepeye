@@ -131,6 +131,9 @@ def _build_user_message(a: Analysis, listing: Listing, evidence: list[Evidence],
     return "Aşağıdaki verilerle analizi yaz.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)
 
 
+# Core'un model istemcisi anlatım isteğini bu mesajla kurar (docs/CORE.md)
+build_user_message = _build_user_message
+
 _NUM = re.compile(r"(?<![\d%])(\d{1,3}(?:[.\s]\d{3})+|\d{4,})(?:[,]\d+)?\s*(?:tl|₺|lira)", re.IGNORECASE)
 
 

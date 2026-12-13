@@ -39,8 +39,11 @@ class MarketPriceIn(BaseModel):
     currency: str = "TRY"
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, core_http=None) -> FastAPI:
     settings = settings or get_settings()
+    if settings.core_url and core_http is None:
+        import httpx  # Core'a giden bağlantılar tek istemciden (havuzlu) yapılır
+        core_http = httpx.Client(timeout=settings.core_timeout_s)
     conn = connect(settings.db_path)
     lock = threading.Lock()
     hits: dict[str, deque] = defaultdict(deque)
@@ -78,7 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def analyze(req: AnalyzeRequest, _: str = Depends(auth)):
         # SQLite bağlantısı paylaşımlı; yazmaları sırala. (Postgres'e geçince havuz kullanılacak.)
         with lock:
-            return service.analyze_listing(conn, settings, req.listing, req.share_price, req.use_cache)
+            return service.analyze_listing(conn, settings, req.listing, req.share_price, req.use_cache, core_http)
 
     @app.get("/v1/products/search")
     def product_search(q: str, kind: str | None = None, _: str = Depends(auth)):
